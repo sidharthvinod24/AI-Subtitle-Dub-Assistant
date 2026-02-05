@@ -1,0 +1,5055 @@
+{
+  "name": "Why is it so hard to escape poverty？ - Ann-Helén Bay",
+  "file_path": "C:\\Users\\coala\\OneDrive\\Documents\\Programming\\AI-Subtitle-Dub-Assistant-sid-branch/AUDIO/Why is it so hard to escape poverty？ - Ann-Helén Bay.wav",
+  "language": "en",
+  "duration": 285.0365625,
+  "language_probability": 99.84,
+  "segments": [
+    {
+      "seg_id": 1,
+      "seek": 0,
+      "start": 7.09,
+      "end": 10.13,
+      "text": " Imagine that you've been unemployed and seeking work for months.",
+      "words": [
+        {
+          "word": " Imagine",
+          "start": 7.09,
+          "end": 7.57,
+          "probability": 69.28
+        },
+        {
+          "word": " that",
+          "start": 7.57,
+          "end": 7.83,
+          "probability": 97.36
+        },
+        {
+          "word": " you've",
+          "start": 7.83,
+          "end": 8.07,
+          "probability": 98.06
+        },
+        {
+          "word": " been",
+          "start": 8.07,
+          "end": 8.19,
+          "probability": 99.8
+        },
+        {
+          "word": " unemployed",
+          "start": 8.19,
+          "end": 8.77,
+          "probability": 98.95
+        },
+        {
+          "word": " and",
+          "start": 8.77,
+          "end": 9.05,
+          "probability": 98.32
+        },
+        {
+          "word": " seeking",
+          "start": 9.05,
+          "end": 9.29,
+          "probability": 99.6
+        },
+        {
+          "word": " work",
+          "start": 9.29,
+          "end": 9.61,
+          "probability": 99.69
+        },
+        {
+          "word": " for",
+          "start": 9.61,
+          "end": 9.81,
+          "probability": 99.87
+        },
+        {
+          "word": " months.",
+          "start": 9.81,
+          "end": 10.13,
+          "probability": 99.75
+        }
+      ]
+    },
+    {
+      "seg_id": 2,
+      "seek": 0,
+      "start": 10.99,
+      "end": 15.11,
+      "text": " Government benefit programs have helped you cover rent, utilities, and food,",
+      "words": [
+        {
+          "word": " Government",
+          "start": 10.99,
+          "end": 11.35,
+          "probability": 97.59
+        },
+        {
+          "word": " benefit",
+          "start": 11.35,
+          "end": 11.71,
+          "probability": 94.65
+        },
+        {
+          "word": " programs",
+          "start": 11.71,
+          "end": 12.23,
+          "probability": 99.53
+        },
+        {
+          "word": " have",
+          "start": 12.23,
+          "end": 12.53,
+          "probability": 99.54
+        },
+        {
+          "word": " helped",
+          "start": 12.53,
+          "end": 12.73,
+          "probability": 99.65
+        },
+        {
+          "word": " you",
+          "start": 12.73,
+          "end": 12.91,
+          "probability": 99.47
+        },
+        {
+          "word": " cover",
+          "start": 12.91,
+          "end": 13.15,
+          "probability": 99.5
+        },
+        {
+          "word": " rent,",
+          "start": 13.15,
+          "end": 13.49,
+          "probability": 99.64
+        },
+        {
+          "word": " utilities,",
+          "start": 13.87,
+          "end": 14.19,
+          "probability": 99.87
+        },
+        {
+          "word": " and",
+          "start": 14.67,
+          "end": 14.77,
+          "probability": 99.85
+        },
+        {
+          "word": " food,",
+          "start": 14.77,
+          "end": 15.11,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 3,
+      "seek": 0,
+      "start": 15.47,
+      "end": 16.81,
+      "text": " but you're barely getting by.",
+      "words": [
+        {
+          "word": " but",
+          "start": 15.47,
+          "end": 15.79,
+          "probability": 99.61
+        },
+        {
+          "word": " you're",
+          "start": 15.79,
+          "end": 15.95,
+          "probability": 99.28
+        },
+        {
+          "word": " barely",
+          "start": 15.95,
+          "end": 16.23,
+          "probability": 99.91
+        },
+        {
+          "word": " getting",
+          "start": 16.23,
+          "end": 16.49,
+          "probability": 99.78
+        },
+        {
+          "word": " by.",
+          "start": 16.49,
+          "end": 16.81,
+          "probability": 98.9
+        }
+      ]
+    },
+    {
+      "seg_id": 4,
+      "seek": 0,
+      "start": 17.37,
+      "end": 19.85,
+      "text": " Finally, you hear back about a job application.",
+      "words": [
+        {
+          "word": " Finally,",
+          "start": 17.37,
+          "end": 17.75,
+          "probability": 98.56
+        },
+        {
+          "word": " you",
+          "start": 18.15,
+          "end": 18.31,
+          "probability": 99.8
+        },
+        {
+          "word": " hear",
+          "start": 18.31,
+          "end": 18.53,
+          "probability": 99.58
+        },
+        {
+          "word": " back",
+          "start": 18.53,
+          "end": 18.75,
+          "probability": 99.83
+        },
+        {
+          "word": " about",
+          "start": 18.75,
+          "end": 18.99,
+          "probability": 99.92
+        },
+        {
+          "word": " a",
+          "start": 18.99,
+          "end": 19.13,
+          "probability": 99.08
+        },
+        {
+          "word": " job",
+          "start": 19.13,
+          "end": 19.37,
+          "probability": 99.19
+        },
+        {
+          "word": " application.",
+          "start": 19.37,
+          "end": 19.85,
+          "probability": 99.87
+        }
+      ]
+    },
+    {
+      "seg_id": 5,
+      "seek": 0,
+      "start": 20.69,
+      "end": 22.65,
+      "text": " You receive your first paycheck in months,",
+      "words": [
+        {
+          "word": " You",
+          "start": 20.69,
+          "end": 20.79,
+          "probability": 99.34
+        },
+        {
+          "word": " receive",
+          "start": 20.79,
+          "end": 21.13,
+          "probability": 98.34
+        },
+        {
+          "word": " your",
+          "start": 21.13,
+          "end": 21.35,
+          "probability": 99.83
+        },
+        {
+          "word": " first",
+          "start": 21.35,
+          "end": 21.63,
+          "probability": 99.81
+        },
+        {
+          "word": " paycheck",
+          "start": 21.63,
+          "end": 22.03,
+          "probability": 97.4
+        },
+        {
+          "word": " in",
+          "start": 22.03,
+          "end": 22.39,
+          "probability": 99.79
+        },
+        {
+          "word": " months,",
+          "start": 22.39,
+          "end": 22.65,
+          "probability": 99.55
+        }
+      ]
+    },
+    {
+      "seg_id": 6,
+      "seek": 0,
+      "start": 23.07,
+      "end": 25.63,
+      "text": " and things seem to be turning around, but there's a catch.",
+      "words": [
+        {
+          "word": " and",
+          "start": 23.07,
+          "end": 23.25,
+          "probability": 99.74
+        },
+        {
+          "word": " things",
+          "start": 23.25,
+          "end": 23.45,
+          "probability": 99.89
+        },
+        {
+          "word": " seem",
+          "start": 23.45,
+          "end": 23.73,
+          "probability": 99.57
+        },
+        {
+          "word": " to",
+          "start": 23.73,
+          "end": 23.89,
+          "probability": 99.91
+        },
+        {
+          "word": " be",
+          "start": 23.89,
+          "end": 24.01,
+          "probability": 99.91
+        },
+        {
+          "word": " turning",
+          "start": 24.01,
+          "end": 24.29,
+          "probability": 99.79
+        },
+        {
+          "word": " around,",
+          "start": 24.29,
+          "end": 24.75,
+          "probability": 99.78
+        },
+        {
+          "word": " but",
+          "start": 24.89,
+          "end": 25.03,
+          "probability": 99.91
+        },
+        {
+          "word": " there's",
+          "start": 25.03,
+          "end": 25.27,
+          "probability": 99.56
+        },
+        {
+          "word": " a",
+          "start": 25.27,
+          "end": 25.37,
+          "probability": 99.84
+        },
+        {
+          "word": " catch.",
+          "start": 25.37,
+          "end": 25.63,
+          "probability": 99.94
+        }
+      ]
+    },
+    {
+      "seg_id": 7,
+      "seek": 0,
+      "start": 26.31,
+      "end": 30.27,
+      "text": " Your new job pays just enough to disqualify you from the benefit programs",
+      "words": [
+        {
+          "word": " Your",
+          "start": 26.31,
+          "end": 26.41,
+          "probability": 98.87
+        },
+        {
+          "word": " new",
+          "start": 26.41,
+          "end": 26.63,
+          "probability": 99.85
+        },
+        {
+          "word": " job",
+          "start": 26.63,
+          "end": 26.99,
+          "probability": 99.88
+        },
+        {
+          "word": " pays",
+          "start": 26.99,
+          "end": 27.29,
+          "probability": 99.69
+        },
+        {
+          "word": " just",
+          "start": 27.29,
+          "end": 27.59,
+          "probability": 99.11
+        },
+        {
+          "word": " enough",
+          "start": 27.59,
+          "end": 27.97,
+          "probability": 99.87
+        },
+        {
+          "word": " to",
+          "start": 27.97,
+          "end": 28.31,
+          "probability": 99.88
+        },
+        {
+          "word": " disqualify",
+          "start": 28.31,
+          "end": 28.97,
+          "probability": 99.75
+        },
+        {
+          "word": " you",
+          "start": 28.97,
+          "end": 29.17,
+          "probability": 99.94
+        },
+        {
+          "word": " from",
+          "start": 29.17,
+          "end": 29.33,
+          "probability": 99.82
+        },
+        {
+          "word": " the",
+          "start": 29.33,
+          "end": 29.43,
+          "probability": 99.88
+        },
+        {
+          "word": " benefit",
+          "start": 29.43,
+          "end": 29.69,
+          "probability": 99.35
+        },
+        {
+          "word": " programs",
+          "start": 29.69,
+          "end": 30.27,
+          "probability": 99.29
+        }
+      ]
+    },
+    {
+      "seg_id": 8,
+      "seek": 0,
+      "start": 30.27,
+      "end": 32.41,
+      "text": " and not enough to cover the same costs.",
+      "words": [
+        {
+          "word": " and",
+          "start": 30.27,
+          "end": 30.67,
+          "probability": 47.68
+        },
+        {
+          "word": " not",
+          "start": 30.67,
+          "end": 30.87,
+          "probability": 99.65
+        },
+        {
+          "word": " enough",
+          "start": 30.87,
+          "end": 31.17,
+          "probability": 99.94
+        },
+        {
+          "word": " to",
+          "start": 31.17,
+          "end": 31.43,
+          "probability": 99.86
+        },
+        {
+          "word": " cover",
+          "start": 31.43,
+          "end": 31.67,
+          "probability": 99.95
+        },
+        {
+          "word": " the",
+          "start": 31.67,
+          "end": 31.83,
+          "probability": 99.96
+        },
+        {
+          "word": " same",
+          "start": 31.83,
+          "end": 32.05,
+          "probability": 99.95
+        },
+        {
+          "word": " costs.",
+          "start": 32.05,
+          "end": 32.41,
+          "probability": 92.15
+        }
+      ]
+    },
+    {
+      "seg_id": 9,
+      "seek": 0,
+      "start": 32.77,
+      "end": 35.73,
+      "text": " To make things worse, you have to pay for transportation to work",
+      "words": [
+        {
+          "word": " To",
+          "start": 32.77,
+          "end": 32.95,
+          "probability": 99.71
+        },
+        {
+          "word": " make",
+          "start": 32.95,
+          "end": 33.11,
+          "probability": 99.93
+        },
+        {
+          "word": " things",
+          "start": 33.11,
+          "end": 33.33,
+          "probability": 99.91
+        },
+        {
+          "word": " worse,",
+          "start": 33.33,
+          "end": 33.63,
+          "probability": 99.75
+        },
+        {
+          "word": " you",
+          "start": 33.93,
+          "end": 34.09,
+          "probability": 99.86
+        },
+        {
+          "word": " have",
+          "start": 34.09,
+          "end": 34.19,
+          "probability": 99.79
+        },
+        {
+          "word": " to",
+          "start": 34.19,
+          "end": 34.29,
+          "probability": 99.87
+        },
+        {
+          "word": " pay",
+          "start": 34.29,
+          "end": 34.45,
+          "probability": 99.98
+        },
+        {
+          "word": " for",
+          "start": 34.45,
+          "end": 34.59,
+          "probability": 99.91
+        },
+        {
+          "word": " transportation",
+          "start": 34.59,
+          "end": 35.19,
+          "probability": 99.83
+        },
+        {
+          "word": " to",
+          "start": 35.19,
+          "end": 35.47,
+          "probability": 98.37
+        },
+        {
+          "word": " work",
+          "start": 35.47,
+          "end": 35.73,
+          "probability": 99.96
+        }
+      ]
+    },
+    {
+      "seg_id": 10,
+      "seek": 2864,
+      "start": 35.73,
+      "end": 37.55,
+      "text": " and childcare while you're at the office.",
+      "words": [
+        {
+          "word": " and",
+          "start": 35.73,
+          "end": 36.09,
+          "probability": 27.81
+        },
+        {
+          "word": " childcare",
+          "start": 36.09,
+          "end": 36.49,
+          "probability": 70.35
+        },
+        {
+          "word": " while",
+          "start": 36.49,
+          "end": 36.85,
+          "probability": 98.77
+        },
+        {
+          "word": " you're",
+          "start": 36.85,
+          "end": 37.01,
+          "probability": 95.74
+        },
+        {
+          "word": " at",
+          "start": 37.01,
+          "end": 37.13,
+          "probability": 99.39
+        },
+        {
+          "word": " the",
+          "start": 37.13,
+          "end": 37.27,
+          "probability": 99.58
+        },
+        {
+          "word": " office.",
+          "start": 37.27,
+          "end": 37.55,
+          "probability": 99.86
+        }
+      ]
+    },
+    {
+      "seg_id": 11,
+      "seek": 2864,
+      "start": 38.11,
+      "end": 41.25,
+      "text": " Somehow, you have less money now than when you were unemployed.",
+      "words": [
+        {
+          "word": " Somehow,",
+          "start": 38.11,
+          "end": 38.47,
+          "probability": 93.51
+        },
+        {
+          "word": " you",
+          "start": 38.87,
+          "end": 38.99,
+          "probability": 99.77
+        },
+        {
+          "word": " have",
+          "start": 38.99,
+          "end": 39.13,
+          "probability": 99.73
+        },
+        {
+          "word": " less",
+          "start": 39.13,
+          "end": 39.33,
+          "probability": 99.86
+        },
+        {
+          "word": " money",
+          "start": 39.33,
+          "end": 39.59,
+          "probability": 99.91
+        },
+        {
+          "word": " now",
+          "start": 39.59,
+          "end": 39.99,
+          "probability": 98.73
+        },
+        {
+          "word": " than",
+          "start": 39.99,
+          "end": 40.39,
+          "probability": 97.71
+        },
+        {
+          "word": " when",
+          "start": 40.39,
+          "end": 40.55,
+          "probability": 99.74
+        },
+        {
+          "word": " you",
+          "start": 40.55,
+          "end": 40.69,
+          "probability": 99.88
+        },
+        {
+          "word": " were",
+          "start": 40.69,
+          "end": 40.79,
+          "probability": 96.48
+        },
+        {
+          "word": " unemployed.",
+          "start": 40.79,
+          "end": 41.25,
+          "probability": 99.85
+        }
+      ]
+    },
+    {
+      "seg_id": 12,
+      "seek": 2864,
+      "start": 41.75,
+      "end": 45.03,
+      "text": " Economists call this demoralizing situation the welfare trap,",
+      "words": [
+        {
+          "word": " Economists",
+          "start": 41.75,
+          "end": 42.23,
+          "probability": 97.09
+        },
+        {
+          "word": " call",
+          "start": 42.23,
+          "end": 42.45,
+          "probability": 97.2
+        },
+        {
+          "word": " this",
+          "start": 42.45,
+          "end": 42.65,
+          "probability": 99.66
+        },
+        {
+          "word": " demoralizing",
+          "start": 42.65,
+          "end": 43.27,
+          "probability": 98.14
+        },
+        {
+          "word": " situation",
+          "start": 43.27,
+          "end": 43.77,
+          "probability": 99.28
+        },
+        {
+          "word": " the",
+          "start": 43.77,
+          "end": 44.37,
+          "probability": 51.76
+        },
+        {
+          "word": " welfare",
+          "start": 44.37,
+          "end": 44.65,
+          "probability": 58.85
+        },
+        {
+          "word": " trap,",
+          "start": 44.65,
+          "end": 45.03,
+          "probability": 99.51
+        }
+      ]
+    },
+    {
+      "seg_id": 13,
+      "seek": 2864,
+      "start": 45.41,
+      "end": 49.29,
+      "text": " one of the many different poverty traps affecting millions of people around the world.",
+      "words": [
+        {
+          "word": " one",
+          "start": 45.41,
+          "end": 45.51,
+          "probability": 99.55
+        },
+        {
+          "word": " of",
+          "start": 45.51,
+          "end": 45.65,
+          "probability": 99.84
+        },
+        {
+          "word": " the",
+          "start": 45.65,
+          "end": 45.73,
+          "probability": 99.33
+        },
+        {
+          "word": " many",
+          "start": 45.73,
+          "end": 45.93,
+          "probability": 99.74
+        },
+        {
+          "word": " different",
+          "start": 45.93,
+          "end": 46.29,
+          "probability": 99.71
+        },
+        {
+          "word": " poverty",
+          "start": 46.29,
+          "end": 46.73,
+          "probability": 89.94
+        },
+        {
+          "word": " traps",
+          "start": 46.73,
+          "end": 47.19,
+          "probability": 99.7
+        },
+        {
+          "word": " affecting",
+          "start": 47.19,
+          "end": 47.83,
+          "probability": 96.28
+        },
+        {
+          "word": " millions",
+          "start": 47.83,
+          "end": 48.13,
+          "probability": 99.75
+        },
+        {
+          "word": " of",
+          "start": 48.13,
+          "end": 48.37,
+          "probability": 99.89
+        },
+        {
+          "word": " people",
+          "start": 48.37,
+          "end": 48.59,
+          "probability": 99.9
+        },
+        {
+          "word": " around",
+          "start": 48.59,
+          "end": 48.85,
+          "probability": 99.67
+        },
+        {
+          "word": " the",
+          "start": 48.85,
+          "end": 49.03,
+          "probability": 99.9
+        },
+        {
+          "word": " world.",
+          "start": 49.03,
+          "end": 49.29,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 14,
+      "seek": 2864,
+      "start": 49.83,
+      "end": 52.77,
+      "text": " Poverty traps are economic and environmental circumstances",
+      "words": [
+        {
+          "word": " Poverty",
+          "start": 49.83,
+          "end": 50.09,
+          "probability": 97.44
+        },
+        {
+          "word": " traps",
+          "start": 50.09,
+          "end": 50.41,
+          "probability": 99.64
+        },
+        {
+          "word": " are",
+          "start": 50.41,
+          "end": 50.73,
+          "probability": 99.79
+        },
+        {
+          "word": " economic",
+          "start": 50.73,
+          "end": 51.21,
+          "probability": 99.64
+        },
+        {
+          "word": " and",
+          "start": 51.21,
+          "end": 51.53,
+          "probability": 99.74
+        },
+        {
+          "word": " environmental",
+          "start": 51.53,
+          "end": 51.91,
+          "probability": 99.83
+        },
+        {
+          "word": " circumstances",
+          "start": 51.91,
+          "end": 52.77,
+          "probability": 99.79
+        }
+      ]
+    },
+    {
+      "seg_id": 15,
+      "seek": 2864,
+      "start": 52.77,
+      "end": 56.09,
+      "text": " that reinforce themselves, perpetuating poverty for generations.",
+      "words": [
+        {
+          "word": " that",
+          "start": 52.77,
+          "end": 53.15,
+          "probability": 99.51
+        },
+        {
+          "word": " reinforce",
+          "start": 53.15,
+          "end": 53.55,
+          "probability": 99.1
+        },
+        {
+          "word": " themselves,",
+          "start": 53.55,
+          "end": 54.13,
+          "probability": 99.84
+        },
+        {
+          "word": " perpetuating",
+          "start": 54.43,
+          "end": 54.91,
+          "probability": 99.65
+        },
+        {
+          "word": " poverty",
+          "start": 54.91,
+          "end": 55.29,
+          "probability": 99.91
+        },
+        {
+          "word": " for",
+          "start": 55.29,
+          "end": 55.53,
+          "probability": 99.67
+        },
+        {
+          "word": " generations.",
+          "start": 55.53,
+          "end": 56.09,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 16,
+      "seek": 2864,
+      "start": 57.01,
+      "end": 59.95,
+      "text": " Some poverty traps are tied to an individual circumstances",
+      "words": [
+        {
+          "word": " Some",
+          "start": 57.01,
+          "end": 57.29,
+          "probability": 99.76
+        },
+        {
+          "word": " poverty",
+          "start": 57.29,
+          "end": 57.65,
+          "probability": 99.75
+        },
+        {
+          "word": " traps",
+          "start": 57.65,
+          "end": 58.05,
+          "probability": 99.6
+        },
+        {
+          "word": " are",
+          "start": 58.05,
+          "end": 58.19,
+          "probability": 99.91
+        },
+        {
+          "word": " tied",
+          "start": 58.19,
+          "end": 58.45,
+          "probability": 99.81
+        },
+        {
+          "word": " to",
+          "start": 58.45,
+          "end": 58.59,
+          "probability": 99.91
+        },
+        {
+          "word": " an",
+          "start": 58.59,
+          "end": 58.71,
+          "probability": 69.25
+        },
+        {
+          "word": " individual",
+          "start": 58.71,
+          "end": 59.13,
+          "probability": 99.83
+        },
+        {
+          "word": " circumstances",
+          "start": 59.13,
+          "end": 59.95,
+          "probability": 37.04
+        }
+      ]
+    },
+    {
+      "seg_id": 17,
+      "seek": 2864,
+      "start": 59.95,
+      "end": 62.91,
+      "text": " like a lack of access to healthy food or education.",
+      "words": [
+        {
+          "word": " like",
+          "start": 59.95,
+          "end": 60.45,
+          "probability": 40.91
+        },
+        {
+          "word": " a",
+          "start": 60.45,
+          "end": 60.55,
+          "probability": 98.37
+        },
+        {
+          "word": " lack",
+          "start": 60.55,
+          "end": 60.75,
+          "probability": 99.93
+        },
+        {
+          "word": " of",
+          "start": 60.75,
+          "end": 60.89,
+          "probability": 99.92
+        },
+        {
+          "word": " access",
+          "start": 60.89,
+          "end": 61.27,
+          "probability": 99.7
+        },
+        {
+          "word": " to",
+          "start": 61.27,
+          "end": 61.55,
+          "probability": 99.95
+        },
+        {
+          "word": " healthy",
+          "start": 61.55,
+          "end": 61.75,
+          "probability": 99.48
+        },
+        {
+          "word": " food",
+          "start": 61.75,
+          "end": 62.19,
+          "probability": 99.91
+        },
+        {
+          "word": " or",
+          "start": 62.19,
+          "end": 62.39,
+          "probability": 97.71
+        },
+        {
+          "word": " education.",
+          "start": 62.39,
+          "end": 62.91,
+          "probability": 99.92
+        }
+      ]
+    },
+    {
+      "seg_id": 18,
+      "seek": 5582,
+      "start": 62.91,
+      "end": 68.09,
+      "text": " Others can affect entire nations, such as cycles of corrupt government or climate change.",
+      "words": [
+        {
+          "word": " Others",
+          "start": 62.91,
+          "end": 63.55,
+          "probability": 37.73
+        },
+        {
+          "word": " can",
+          "start": 63.55,
+          "end": 63.81,
+          "probability": 99.37
+        },
+        {
+          "word": " affect",
+          "start": 63.81,
+          "end": 64.11,
+          "probability": 92.59
+        },
+        {
+          "word": " entire",
+          "start": 64.11,
+          "end": 64.69,
+          "probability": 98.5
+        },
+        {
+          "word": " nations,",
+          "start": 64.69,
+          "end": 65.23,
+          "probability": 99.4
+        },
+        {
+          "word": " such",
+          "start": 65.39,
+          "end": 65.63,
+          "probability": 99.8
+        },
+        {
+          "word": " as",
+          "start": 65.63,
+          "end": 65.79,
+          "probability": 99.92
+        },
+        {
+          "word": " cycles",
+          "start": 65.79,
+          "end": 66.05,
+          "probability": 99.2
+        },
+        {
+          "word": " of",
+          "start": 66.05,
+          "end": 66.29,
+          "probability": 99.84
+        },
+        {
+          "word": " corrupt",
+          "start": 66.29,
+          "end": 66.57,
+          "probability": 99.82
+        },
+        {
+          "word": " government",
+          "start": 66.57,
+          "end": 67.03,
+          "probability": 99.66
+        },
+        {
+          "word": " or",
+          "start": 67.03,
+          "end": 67.33,
+          "probability": 82.54
+        },
+        {
+          "word": " climate",
+          "start": 67.33,
+          "end": 67.69,
+          "probability": 99.73
+        },
+        {
+          "word": " change.",
+          "start": 67.69,
+          "end": 68.09,
+          "probability": 99.95
+        }
+      ]
+    },
+    {
+      "seg_id": 19,
+      "seek": 5582,
+      "start": 68.61,
+      "end": 74.91,
+      "text": " But the cruel irony of welfare traps in particular is that they stem from the very policies designed to battle poverty.",
+      "words": [
+        {
+          "word": " But",
+          "start": 68.61,
+          "end": 68.91,
+          "probability": 98.95
+        },
+        {
+          "word": " the",
+          "start": 68.91,
+          "end": 69.01,
+          "probability": 98.98
+        },
+        {
+          "word": " cruel",
+          "start": 69.01,
+          "end": 69.25,
+          "probability": 99.3
+        },
+        {
+          "word": " irony",
+          "start": 69.25,
+          "end": 69.73,
+          "probability": 99.88
+        },
+        {
+          "word": " of",
+          "start": 69.73,
+          "end": 69.89,
+          "probability": 99.86
+        },
+        {
+          "word": " welfare",
+          "start": 69.89,
+          "end": 70.21,
+          "probability": 99.23
+        },
+        {
+          "word": " traps",
+          "start": 70.21,
+          "end": 70.57,
+          "probability": 99.57
+        },
+        {
+          "word": " in",
+          "start": 70.57,
+          "end": 70.75,
+          "probability": 85.42
+        },
+        {
+          "word": " particular",
+          "start": 70.75,
+          "end": 71.21,
+          "probability": 99.92
+        },
+        {
+          "word": " is",
+          "start": 71.21,
+          "end": 71.69,
+          "probability": 88.04
+        },
+        {
+          "word": " that",
+          "start": 71.69,
+          "end": 71.85,
+          "probability": 99.59
+        },
+        {
+          "word": " they",
+          "start": 71.85,
+          "end": 71.99,
+          "probability": 99.43
+        },
+        {
+          "word": " stem",
+          "start": 71.99,
+          "end": 72.29,
+          "probability": 99.87
+        },
+        {
+          "word": " from",
+          "start": 72.29,
+          "end": 72.51,
+          "probability": 99.31
+        },
+        {
+          "word": " the",
+          "start": 72.51,
+          "end": 72.67,
+          "probability": 99.59
+        },
+        {
+          "word": " very",
+          "start": 72.67,
+          "end": 72.89,
+          "probability": 96.2
+        },
+        {
+          "word": " policies",
+          "start": 72.89,
+          "end": 73.41,
+          "probability": 99.61
+        },
+        {
+          "word": " designed",
+          "start": 73.41,
+          "end": 74.05,
+          "probability": 98.64
+        },
+        {
+          "word": " to",
+          "start": 74.05,
+          "end": 74.31,
+          "probability": 99.89
+        },
+        {
+          "word": " battle",
+          "start": 74.31,
+          "end": 74.49,
+          "probability": 99.48
+        },
+        {
+          "word": " poverty.",
+          "start": 74.49,
+          "end": 74.91,
+          "probability": 99.97
+        }
+      ]
+    },
+    {
+      "seg_id": 20,
+      "seek": 5582,
+      "start": 75.79,
+      "end": 80.99,
+      "text": " Most societies throughout history employed some strategies to help people in poverty meet basic needs.",
+      "words": [
+        {
+          "word": " Most",
+          "start": 75.79,
+          "end": 75.97,
+          "probability": 98.66
+        },
+        {
+          "word": " societies",
+          "start": 75.97,
+          "end": 76.47,
+          "probability": 99.25
+        },
+        {
+          "word": " throughout",
+          "start": 76.47,
+          "end": 76.79,
+          "probability": 93.03
+        },
+        {
+          "word": " history",
+          "start": 76.79,
+          "end": 77.25,
+          "probability": 99.79
+        },
+        {
+          "word": " employed",
+          "start": 77.25,
+          "end": 77.75,
+          "probability": 97.7
+        },
+        {
+          "word": " some",
+          "start": 77.75,
+          "end": 78.07,
+          "probability": 99.8
+        },
+        {
+          "word": " strategies",
+          "start": 78.07,
+          "end": 78.59,
+          "probability": 99.88
+        },
+        {
+          "word": " to",
+          "start": 78.59,
+          "end": 78.93,
+          "probability": 99.82
+        },
+        {
+          "word": " help",
+          "start": 78.93,
+          "end": 79.07,
+          "probability": 99.9
+        },
+        {
+          "word": " people",
+          "start": 79.07,
+          "end": 79.31,
+          "probability": 99.83
+        },
+        {
+          "word": " in",
+          "start": 79.31,
+          "end": 79.45,
+          "probability": 99.15
+        },
+        {
+          "word": " poverty",
+          "start": 79.45,
+          "end": 79.81,
+          "probability": 99.96
+        },
+        {
+          "word": " meet",
+          "start": 79.81,
+          "end": 80.23,
+          "probability": 99.23
+        },
+        {
+          "word": " basic",
+          "start": 80.23,
+          "end": 80.57,
+          "probability": 99.84
+        },
+        {
+          "word": " needs.",
+          "start": 80.57,
+          "end": 80.99,
+          "probability": 99.91
+        }
+      ]
+    },
+    {
+      "seg_id": 21,
+      "seek": 5582,
+      "start": 81.37,
+      "end": 86.41,
+      "text": " Before the 20th century, religious groups and private charities often led such initiatives.",
+      "words": [
+        {
+          "word": " Before",
+          "start": 81.37,
+          "end": 81.65,
+          "probability": 99.69
+        },
+        {
+          "word": " the",
+          "start": 81.65,
+          "end": 81.87,
+          "probability": 99.93
+        },
+        {
+          "word": " 20th",
+          "start": 81.87,
+          "end": 82.29,
+          "probability": 97.22
+        },
+        {
+          "word": " century,",
+          "start": 82.29,
+          "end": 82.65,
+          "probability": 91.26
+        },
+        {
+          "word": " religious",
+          "start": 82.87,
+          "end": 83.35,
+          "probability": 99.83
+        },
+        {
+          "word": " groups",
+          "start": 83.35,
+          "end": 83.79,
+          "probability": 99.96
+        },
+        {
+          "word": " and",
+          "start": 83.79,
+          "end": 84.05,
+          "probability": 99.54
+        },
+        {
+          "word": " private",
+          "start": 84.05,
+          "end": 84.33,
+          "probability": 99.89
+        },
+        {
+          "word": " charities",
+          "start": 84.33,
+          "end": 84.83,
+          "probability": 99.77
+        },
+        {
+          "word": " often",
+          "start": 84.83,
+          "end": 85.43,
+          "probability": 98.81
+        },
+        {
+          "word": " led",
+          "start": 85.43,
+          "end": 85.67,
+          "probability": 98.46
+        },
+        {
+          "word": " such",
+          "start": 85.67,
+          "end": 85.95,
+          "probability": 99.69
+        },
+        {
+          "word": " initiatives.",
+          "start": 85.95,
+          "end": 86.41,
+          "probability": 99.61
+        }
+      ]
+    },
+    {
+      "seg_id": 22,
+      "seek": 5582,
+      "start": 86.99,
+      "end": 89.15,
+      "text": " Today, these are called welfare programs,",
+      "words": [
+        {
+          "word": " Today,",
+          "start": 86.99,
+          "end": 87.27,
+          "probability": 99.81
+        },
+        {
+          "word": " these",
+          "start": 87.59,
+          "end": 87.75,
+          "probability": 99.85
+        },
+        {
+          "word": " are",
+          "start": 87.75,
+          "end": 87.89,
+          "probability": 99.92
+        },
+        {
+          "word": " called",
+          "start": 87.89,
+          "end": 88.19,
+          "probability": 99.84
+        },
+        {
+          "word": " welfare",
+          "start": 88.19,
+          "end": 88.61,
+          "probability": 67.14
+        },
+        {
+          "word": " programs,",
+          "start": 88.61,
+          "end": 89.15,
+          "probability": 99.72
+        }
+      ]
+    },
+    {
+      "seg_id": 23,
+      "seek": 8206,
+      "start": 89.15,
+      "end": 95.59,
+      "text": " And they usually take the form of government-provided subsidies for housing, food, energy, and healthcare.",
+      "words": [
+        {
+          "word": " And",
+          "start": 89.15,
+          "end": 89.57,
+          "probability": 15.93
+        },
+        {
+          "word": " they",
+          "start": 89.57,
+          "end": 89.69,
+          "probability": 90.56
+        },
+        {
+          "word": " usually",
+          "start": 89.69,
+          "end": 90.01,
+          "probability": 98.72
+        },
+        {
+          "word": " take",
+          "start": 90.01,
+          "end": 90.33,
+          "probability": 99.32
+        },
+        {
+          "word": " the",
+          "start": 90.33,
+          "end": 90.47,
+          "probability": 99.38
+        },
+        {
+          "word": " form",
+          "start": 90.47,
+          "end": 90.75,
+          "probability": 99.59
+        },
+        {
+          "word": " of",
+          "start": 90.75,
+          "end": 91.01,
+          "probability": 98.49
+        },
+        {
+          "word": " government",
+          "start": 91.01,
+          "end": 91.33,
+          "probability": 98.19
+        },
+        {
+          "word": "-provided",
+          "start": 91.33,
+          "end": 91.77,
+          "probability": 84.23
+        },
+        {
+          "word": " subsidies",
+          "start": 91.77,
+          "end": 92.31,
+          "probability": 99.38
+        },
+        {
+          "word": " for",
+          "start": 92.31,
+          "end": 92.67,
+          "probability": 86.37
+        },
+        {
+          "word": " housing,",
+          "start": 92.67,
+          "end": 93.03,
+          "probability": 99.56
+        },
+        {
+          "word": " food,",
+          "start": 93.43,
+          "end": 93.69,
+          "probability": 99.8
+        },
+        {
+          "word": " energy,",
+          "start": 94.21,
+          "end": 94.53,
+          "probability": 99.59
+        },
+        {
+          "word": " and",
+          "start": 95.11,
+          "end": 95.21,
+          "probability": 99.86
+        },
+        {
+          "word": " healthcare.",
+          "start": 95.21,
+          "end": 95.59,
+          "probability": 64.95
+        }
+      ]
+    },
+    {
+      "seg_id": 24,
+      "seek": 8206,
+      "start": 96.47,
+      "end": 103.35,
+      "text": " Typically, these programs are means-tested, meaning that only people who fall below a certain income level are eligible for benefits.",
+      "words": [
+        {
+          "word": " Typically,",
+          "start": 96.47,
+          "end": 96.83,
+          "probability": 98.33
+        },
+        {
+          "word": " these",
+          "start": 97.27,
+          "end": 97.41,
+          "probability": 99.55
+        },
+        {
+          "word": " programs",
+          "start": 97.41,
+          "end": 97.81,
+          "probability": 99.32
+        },
+        {
+          "word": " are",
+          "start": 97.81,
+          "end": 98.05,
+          "probability": 99.17
+        },
+        {
+          "word": " means",
+          "start": 98.05,
+          "end": 98.25,
+          "probability": 96.73
+        },
+        {
+          "word": "-tested,",
+          "start": 98.25,
+          "end": 98.79,
+          "probability": 87.45
+        },
+        {
+          "word": " meaning",
+          "start": 99.17,
+          "end": 99.41,
+          "probability": 99.39
+        },
+        {
+          "word": " that",
+          "start": 99.41,
+          "end": 99.63,
+          "probability": 99.22
+        },
+        {
+          "word": " only",
+          "start": 99.63,
+          "end": 99.91,
+          "probability": 99.28
+        },
+        {
+          "word": " people",
+          "start": 99.91,
+          "end": 100.17,
+          "probability": 99.87
+        },
+        {
+          "word": " who",
+          "start": 100.17,
+          "end": 100.35,
+          "probability": 99.05
+        },
+        {
+          "word": " fall",
+          "start": 100.35,
+          "end": 100.57,
+          "probability": 99.75
+        },
+        {
+          "word": " below",
+          "start": 100.57,
+          "end": 100.79,
+          "probability": 99.95
+        },
+        {
+          "word": " a",
+          "start": 100.79,
+          "end": 101.01,
+          "probability": 99.9
+        },
+        {
+          "word": " certain",
+          "start": 101.01,
+          "end": 101.21,
+          "probability": 99.94
+        },
+        {
+          "word": " income",
+          "start": 101.21,
+          "end": 101.59,
+          "probability": 99.85
+        },
+        {
+          "word": " level",
+          "start": 101.59,
+          "end": 101.91,
+          "probability": 98.7
+        },
+        {
+          "word": " are",
+          "start": 101.91,
+          "end": 102.31,
+          "probability": 99.45
+        },
+        {
+          "word": " eligible",
+          "start": 102.31,
+          "end": 102.71,
+          "probability": 99.97
+        },
+        {
+          "word": " for",
+          "start": 102.71,
+          "end": 102.95,
+          "probability": 99.92
+        },
+        {
+          "word": " benefits.",
+          "start": 102.95,
+          "end": 103.35,
+          "probability": 99.76
+        }
+      ]
+    },
+    {
+      "seg_id": 25,
+      "seek": 8206,
+      "start": 104.21,
+      "end": 107.55,
+      "text": " This policy is designed to ensure aid goes to those who need it most.",
+      "words": [
+        {
+          "word": " This",
+          "start": 104.21,
+          "end": 104.43,
+          "probability": 99.62
+        },
+        {
+          "word": " policy",
+          "start": 104.43,
+          "end": 104.83,
+          "probability": 99.87
+        },
+        {
+          "word": " is",
+          "start": 104.83,
+          "end": 105.05,
+          "probability": 99.91
+        },
+        {
+          "word": " designed",
+          "start": 105.05,
+          "end": 105.41,
+          "probability": 99.9
+        },
+        {
+          "word": " to",
+          "start": 105.41,
+          "end": 105.61,
+          "probability": 99.97
+        },
+        {
+          "word": " ensure",
+          "start": 105.61,
+          "end": 105.91,
+          "probability": 97.95
+        },
+        {
+          "word": " aid",
+          "start": 105.91,
+          "end": 106.19,
+          "probability": 98.42
+        },
+        {
+          "word": " goes",
+          "start": 106.19,
+          "end": 106.43,
+          "probability": 99.79
+        },
+        {
+          "word": " to",
+          "start": 106.43,
+          "end": 106.63,
+          "probability": 99.89
+        },
+        {
+          "word": " those",
+          "start": 106.63,
+          "end": 106.81,
+          "probability": 99.84
+        },
+        {
+          "word": " who",
+          "start": 106.81,
+          "end": 107.01,
+          "probability": 99.9
+        },
+        {
+          "word": " need",
+          "start": 107.01,
+          "end": 107.21,
+          "probability": 99.95
+        },
+        {
+          "word": " it",
+          "start": 107.21,
+          "end": 107.29,
+          "probability": 99.95
+        },
+        {
+          "word": " most.",
+          "start": 107.29,
+          "end": 107.55,
+          "probability": 99.64
+        }
+      ]
+    },
+    {
+      "seg_id": 26,
+      "seek": 8206,
+      "start": 108.03,
+      "end": 113.09,
+      "text": " But it also means people lose access as soon as they earn more than the qualification threshold,",
+      "words": [
+        {
+          "word": " But",
+          "start": 108.03,
+          "end": 108.27,
+          "probability": 99.54
+        },
+        {
+          "word": " it",
+          "start": 108.27,
+          "end": 108.37,
+          "probability": 99.05
+        },
+        {
+          "word": " also",
+          "start": 108.37,
+          "end": 108.67,
+          "probability": 99.94
+        },
+        {
+          "word": " means",
+          "start": 108.67,
+          "end": 108.99,
+          "probability": 99.95
+        },
+        {
+          "word": " people",
+          "start": 108.99,
+          "end": 109.49,
+          "probability": 86.72
+        },
+        {
+          "word": " lose",
+          "start": 109.49,
+          "end": 109.83,
+          "probability": 99.51
+        },
+        {
+          "word": " access",
+          "start": 109.83,
+          "end": 110.25,
+          "probability": 99.87
+        },
+        {
+          "word": " as",
+          "start": 110.25,
+          "end": 110.61,
+          "probability": 99.33
+        },
+        {
+          "word": " soon",
+          "start": 110.61,
+          "end": 110.83,
+          "probability": 99.92
+        },
+        {
+          "word": " as",
+          "start": 110.83,
+          "end": 110.97,
+          "probability": 99.94
+        },
+        {
+          "word": " they",
+          "start": 110.97,
+          "end": 111.07,
+          "probability": 99.8
+        },
+        {
+          "word": " earn",
+          "start": 111.07,
+          "end": 111.31,
+          "probability": 99.83
+        },
+        {
+          "word": " more",
+          "start": 111.31,
+          "end": 111.61,
+          "probability": 99.91
+        },
+        {
+          "word": " than",
+          "start": 111.61,
+          "end": 111.79,
+          "probability": 99.61
+        },
+        {
+          "word": " the",
+          "start": 111.79,
+          "end": 111.91,
+          "probability": 99.68
+        },
+        {
+          "word": " qualification",
+          "start": 111.91,
+          "end": 112.53,
+          "probability": 99.07
+        },
+        {
+          "word": " threshold,",
+          "start": 112.53,
+          "end": 113.09,
+          "probability": 99.84
+        }
+      ]
+    },
+    {
+      "seg_id": 27,
+      "seek": 8206,
+      "start": 113.31,
+      "end": 116.67,
+      "text": " regardless of whether or not they're financially stable enough to stay there.",
+      "words": [
+        {
+          "word": " regardless",
+          "start": 113.31,
+          "end": 113.81,
+          "probability": 99.8
+        },
+        {
+          "word": " of",
+          "start": 113.81,
+          "end": 114.19,
+          "probability": 99.77
+        },
+        {
+          "word": " whether",
+          "start": 114.19,
+          "end": 114.37,
+          "probability": 99.79
+        },
+        {
+          "word": " or",
+          "start": 114.37,
+          "end": 114.57,
+          "probability": 99.52
+        },
+        {
+          "word": " not",
+          "start": 114.57,
+          "end": 114.67,
+          "probability": 99.96
+        },
+        {
+          "word": " they're",
+          "start": 114.67,
+          "end": 114.87,
+          "probability": 97.43
+        },
+        {
+          "word": " financially",
+          "start": 114.87,
+          "end": 115.21,
+          "probability": 99.67
+        },
+        {
+          "word": " stable",
+          "start": 115.21,
+          "end": 115.69,
+          "probability": 99.88
+        },
+        {
+          "word": " enough",
+          "start": 115.69,
+          "end": 116.03,
+          "probability": 99.9
+        },
+        {
+          "word": " to",
+          "start": 116.03,
+          "end": 116.19,
+          "probability": 99.92
+        },
+        {
+          "word": " stay",
+          "start": 116.19,
+          "end": 116.43,
+          "probability": 99.85
+        },
+        {
+          "word": " there.",
+          "start": 116.43,
+          "end": 116.67,
+          "probability": 99.89
+        }
+      ]
+    },
+    {
+      "seg_id": 28,
+      "seek": 10958,
+      "start": 116.67,
+      "end": 121.05,
+      "text": " This vicious cycle is harmful to both those in poverty and those outside of it.",
+      "words": [
+        {
+          "word": " This",
+          "start": 116.67,
+          "end": 117.43,
+          "probability": 40.6
+        },
+        {
+          "word": " vicious",
+          "start": 117.43,
+          "end": 117.71,
+          "probability": 98.81
+        },
+        {
+          "word": " cycle",
+          "start": 117.71,
+          "end": 118.05,
+          "probability": 99.78
+        },
+        {
+          "word": " is",
+          "start": 118.05,
+          "end": 118.23,
+          "probability": 99.5
+        },
+        {
+          "word": " harmful",
+          "start": 118.23,
+          "end": 118.57,
+          "probability": 99.6
+        },
+        {
+          "word": " to",
+          "start": 118.57,
+          "end": 118.83,
+          "probability": 99.3
+        },
+        {
+          "word": " both",
+          "start": 118.83,
+          "end": 119.01,
+          "probability": 98.73
+        },
+        {
+          "word": " those",
+          "start": 119.01,
+          "end": 119.29,
+          "probability": 99.59
+        },
+        {
+          "word": " in",
+          "start": 119.29,
+          "end": 119.43,
+          "probability": 99.73
+        },
+        {
+          "word": " poverty",
+          "start": 119.43,
+          "end": 119.73,
+          "probability": 99.35
+        },
+        {
+          "word": " and",
+          "start": 119.73,
+          "end": 120.21,
+          "probability": 91.6
+        },
+        {
+          "word": " those",
+          "start": 120.21,
+          "end": 120.35,
+          "probability": 99.72
+        },
+        {
+          "word": " outside",
+          "start": 120.35,
+          "end": 120.77,
+          "probability": 99.88
+        },
+        {
+          "word": " of",
+          "start": 120.77,
+          "end": 120.93,
+          "probability": 99.33
+        },
+        {
+          "word": " it.",
+          "start": 120.93,
+          "end": 121.05,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 29,
+      "seek": 10958,
+      "start": 122.03,
+      "end": 125.23,
+      "text": " Mainstream economic models assume people are rational actors",
+      "words": [
+        {
+          "word": " Mainstream",
+          "start": 122.03,
+          "end": 122.63,
+          "probability": 96.03
+        },
+        {
+          "word": " economic",
+          "start": 122.63,
+          "end": 122.97,
+          "probability": 99.04
+        },
+        {
+          "word": " models",
+          "start": 122.97,
+          "end": 123.65,
+          "probability": 99.75
+        },
+        {
+          "word": " assume",
+          "start": 123.65,
+          "end": 124.01,
+          "probability": 99.12
+        },
+        {
+          "word": " people",
+          "start": 124.01,
+          "end": 124.27,
+          "probability": 99.48
+        },
+        {
+          "word": " are",
+          "start": 124.27,
+          "end": 124.43,
+          "probability": 63.69
+        },
+        {
+          "word": " rational",
+          "start": 124.43,
+          "end": 124.77,
+          "probability": 99.1
+        },
+        {
+          "word": " actors",
+          "start": 124.77,
+          "end": 125.23,
+          "probability": 99.26
+        }
+      ]
+    },
+    {
+      "seg_id": 30,
+      "seek": 10958,
+      "start": 125.23,
+      "end": 130.25,
+      "text": " who weigh the cost and benefits of their options and choose the most advantageous path forward.",
+      "words": [
+        {
+          "word": " who",
+          "start": 125.23,
+          "end": 125.81,
+          "probability": 83.28
+        },
+        {
+          "word": " weigh",
+          "start": 125.81,
+          "end": 126.01,
+          "probability": 97.51
+        },
+        {
+          "word": " the",
+          "start": 126.01,
+          "end": 126.13,
+          "probability": 99.92
+        },
+        {
+          "word": " cost",
+          "start": 126.13,
+          "end": 126.45,
+          "probability": 79.51
+        },
+        {
+          "word": " and",
+          "start": 126.45,
+          "end": 126.65,
+          "probability": 99.58
+        },
+        {
+          "word": " benefits",
+          "start": 126.65,
+          "end": 126.95,
+          "probability": 98.76
+        },
+        {
+          "word": " of",
+          "start": 126.95,
+          "end": 127.27,
+          "probability": 99.84
+        },
+        {
+          "word": " their",
+          "start": 127.27,
+          "end": 127.41,
+          "probability": 99.9
+        },
+        {
+          "word": " options",
+          "start": 127.41,
+          "end": 127.85,
+          "probability": 99.85
+        },
+        {
+          "word": " and",
+          "start": 127.85,
+          "end": 128.23,
+          "probability": 90.58
+        },
+        {
+          "word": " choose",
+          "start": 128.23,
+          "end": 128.45,
+          "probability": 98.95
+        },
+        {
+          "word": " the",
+          "start": 128.45,
+          "end": 128.63,
+          "probability": 99.91
+        },
+        {
+          "word": " most",
+          "start": 128.63,
+          "end": 128.79,
+          "probability": 99.89
+        },
+        {
+          "word": " advantageous",
+          "start": 128.79,
+          "end": 129.59,
+          "probability": 98.81
+        },
+        {
+          "word": " path",
+          "start": 129.59,
+          "end": 129.77,
+          "probability": 99.62
+        },
+        {
+          "word": " forward.",
+          "start": 129.77,
+          "end": 130.25,
+          "probability": 99.85
+        }
+      ]
+    },
+    {
+      "seg_id": 31,
+      "seek": 10958,
+      "start": 130.81,
+      "end": 134.19,
+      "text": " If those in poverty know they'll gain no net benefit from working,",
+      "words": [
+        {
+          "word": " If",
+          "start": 130.81,
+          "end": 131.07,
+          "probability": 98.91
+        },
+        {
+          "word": " those",
+          "start": 131.07,
+          "end": 131.29,
+          "probability": 99.71
+        },
+        {
+          "word": " in",
+          "start": 131.29,
+          "end": 131.45,
+          "probability": 98.69
+        },
+        {
+          "word": " poverty",
+          "start": 131.45,
+          "end": 131.85,
+          "probability": 99.9
+        },
+        {
+          "word": " know",
+          "start": 131.85,
+          "end": 132.43,
+          "probability": 94.76
+        },
+        {
+          "word": " they'll",
+          "start": 132.43,
+          "end": 132.65,
+          "probability": 95.96
+        },
+        {
+          "word": " gain",
+          "start": 132.65,
+          "end": 132.83,
+          "probability": 99.7
+        },
+        {
+          "word": " no",
+          "start": 132.83,
+          "end": 133.09,
+          "probability": 99.01
+        },
+        {
+          "word": " net",
+          "start": 133.09,
+          "end": 133.29,
+          "probability": 98.57
+        },
+        {
+          "word": " benefit",
+          "start": 133.29,
+          "end": 133.67,
+          "probability": 99.37
+        },
+        {
+          "word": " from",
+          "start": 133.67,
+          "end": 133.87,
+          "probability": 99.75
+        },
+        {
+          "word": " working,",
+          "start": 133.87,
+          "end": 134.19,
+          "probability": 99.68
+        }
+      ]
+    },
+    {
+      "seg_id": 32,
+      "seek": 10958,
+      "start": 134.55,
+      "end": 136.75,
+      "text": " they're incentivized to remain on government assistance.",
+      "words": [
+        {
+          "word": " they're",
+          "start": 134.55,
+          "end": 134.67,
+          "probability": 97.55
+        },
+        {
+          "word": " incentivized",
+          "start": 134.67,
+          "end": 135.27,
+          "probability": 98.83
+        },
+        {
+          "word": " to",
+          "start": 135.27,
+          "end": 135.43,
+          "probability": 99.94
+        },
+        {
+          "word": " remain",
+          "start": 135.43,
+          "end": 135.71,
+          "probability": 99.85
+        },
+        {
+          "word": " on",
+          "start": 135.71,
+          "end": 136.01,
+          "probability": 97.13
+        },
+        {
+          "word": " government",
+          "start": 136.01,
+          "end": 136.29,
+          "probability": 98.09
+        },
+        {
+          "word": " assistance.",
+          "start": 136.29,
+          "end": 136.75,
+          "probability": 99.14
+        }
+      ]
+    },
+    {
+      "seg_id": 33,
+      "seek": 10958,
+      "start": 137.53,
+      "end": 142.63,
+      "text": " Of course, people work for many reasons, including societal norms and personal values,",
+      "words": [
+        {
+          "word": " Of",
+          "start": 137.53,
+          "end": 137.67,
+          "probability": 99.55
+        },
+        {
+          "word": " course,",
+          "start": 137.67,
+          "end": 137.97,
+          "probability": 99.92
+        },
+        {
+          "word": " people",
+          "start": 138.37,
+          "end": 138.67,
+          "probability": 99.87
+        },
+        {
+          "word": " work",
+          "start": 138.67,
+          "end": 138.89,
+          "probability": 99.21
+        },
+        {
+          "word": " for",
+          "start": 138.89,
+          "end": 139.09,
+          "probability": 99.79
+        },
+        {
+          "word": " many",
+          "start": 139.09,
+          "end": 139.33,
+          "probability": 99.93
+        },
+        {
+          "word": " reasons,",
+          "start": 139.33,
+          "end": 139.79,
+          "probability": 99.9
+        },
+        {
+          "word": " including",
+          "start": 140.05,
+          "end": 140.43,
+          "probability": 99.88
+        },
+        {
+          "word": " societal",
+          "start": 140.43,
+          "end": 140.83,
+          "probability": 99.87
+        },
+        {
+          "word": " norms",
+          "start": 140.83,
+          "end": 141.37,
+          "probability": 99.83
+        },
+        {
+          "word": " and",
+          "start": 141.37,
+          "end": 141.81,
+          "probability": 98.84
+        },
+        {
+          "word": " personal",
+          "start": 141.81,
+          "end": 142.19,
+          "probability": 99.9
+        },
+        {
+          "word": " values,",
+          "start": 142.19,
+          "end": 142.63,
+          "probability": 99.84
+        }
+      ]
+    },
+    {
+      "seg_id": 34,
+      "seek": 13554,
+      "start": 142.63,
+      "end": 146.01,
+      "text": " But income is a major incentive to pursuing employment,",
+      "words": [
+        {
+          "word": " But",
+          "start": 142.63,
+          "end": 143.39,
+          "probability": 37.27
+        },
+        {
+          "word": " income",
+          "start": 143.39,
+          "end": 143.73,
+          "probability": 97.19
+        },
+        {
+          "word": " is",
+          "start": 143.73,
+          "end": 143.93,
+          "probability": 99.51
+        },
+        {
+          "word": " a",
+          "start": 143.93,
+          "end": 144.07,
+          "probability": 98.89
+        },
+        {
+          "word": " major",
+          "start": 144.07,
+          "end": 144.29,
+          "probability": 99.84
+        },
+        {
+          "word": " incentive",
+          "start": 144.29,
+          "end": 144.79,
+          "probability": 99.94
+        },
+        {
+          "word": " to",
+          "start": 144.79,
+          "end": 144.99,
+          "probability": 99.08
+        },
+        {
+          "word": " pursuing",
+          "start": 144.99,
+          "end": 145.39,
+          "probability": 92.79
+        },
+        {
+          "word": " employment,",
+          "start": 145.39,
+          "end": 146.01,
+          "probability": 99.79
+        }
+      ]
+    },
+    {
+      "seg_id": 35,
+      "seek": 13554,
+      "start": 146.27,
+      "end": 148.15,
+      "text": " and when less people take on new jobs,",
+      "words": [
+        {
+          "word": " and",
+          "start": 146.27,
+          "end": 146.49,
+          "probability": 99.1
+        },
+        {
+          "word": " when",
+          "start": 146.49,
+          "end": 146.59,
+          "probability": 95.33
+        },
+        {
+          "word": " less",
+          "start": 146.59,
+          "end": 146.83,
+          "probability": 99.11
+        },
+        {
+          "word": " people",
+          "start": 146.83,
+          "end": 147.07,
+          "probability": 99.95
+        },
+        {
+          "word": " take",
+          "start": 147.07,
+          "end": 147.37,
+          "probability": 99.77
+        },
+        {
+          "word": " on",
+          "start": 147.37,
+          "end": 147.53,
+          "probability": 99.83
+        },
+        {
+          "word": " new",
+          "start": 147.53,
+          "end": 147.71,
+          "probability": 99.93
+        },
+        {
+          "word": " jobs,",
+          "start": 147.71,
+          "end": 148.15,
+          "probability": 99.95
+        }
+      ]
+    },
+    {
+      "seg_id": 36,
+      "seek": 13554,
+      "start": 148.49,
+      "end": 151.09,
+      "text": " the economy slows down, keeping people in poverty",
+      "words": [
+        {
+          "word": " the",
+          "start": 148.49,
+          "end": 148.53,
+          "probability": 99.36
+        },
+        {
+          "word": " economy",
+          "start": 148.53,
+          "end": 148.87,
+          "probability": 99.95
+        },
+        {
+          "word": " slows",
+          "start": 148.87,
+          "end": 149.21,
+          "probability": 99.84
+        },
+        {
+          "word": " down,",
+          "start": 149.21,
+          "end": 149.71,
+          "probability": 99.93
+        },
+        {
+          "word": " keeping",
+          "start": 150.11,
+          "end": 150.35,
+          "probability": 99.54
+        },
+        {
+          "word": " people",
+          "start": 150.35,
+          "end": 150.63,
+          "probability": 99.92
+        },
+        {
+          "word": " in",
+          "start": 150.63,
+          "end": 150.75,
+          "probability": 98.44
+        },
+        {
+          "word": " poverty",
+          "start": 150.75,
+          "end": 151.09,
+          "probability": 99.91
+        }
+      ]
+    },
+    {
+      "seg_id": 37,
+      "seek": 13554,
+      "start": 151.09,
+      "end": 154.99,
+      "text": " and potentially pushing people on the cusp of poverty over the edge.",
+      "words": [
+        {
+          "word": " and",
+          "start": 151.09,
+          "end": 151.65,
+          "probability": 53.49
+        },
+        {
+          "word": " potentially",
+          "start": 151.65,
+          "end": 152.15,
+          "probability": 94.37
+        },
+        {
+          "word": " pushing",
+          "start": 152.15,
+          "end": 152.65,
+          "probability": 96.31
+        },
+        {
+          "word": " people",
+          "start": 152.65,
+          "end": 153.03,
+          "probability": 99.57
+        },
+        {
+          "word": " on",
+          "start": 153.03,
+          "end": 153.23,
+          "probability": 97.73
+        },
+        {
+          "word": " the",
+          "start": 153.23,
+          "end": 153.31,
+          "probability": 99.92
+        },
+        {
+          "word": " cusp",
+          "start": 153.31,
+          "end": 153.61,
+          "probability": 99.11
+        },
+        {
+          "word": " of",
+          "start": 153.61,
+          "end": 153.77,
+          "probability": 99.85
+        },
+        {
+          "word": " poverty",
+          "start": 153.77,
+          "end": 154.17,
+          "probability": 99.87
+        },
+        {
+          "word": " over",
+          "start": 154.17,
+          "end": 154.55,
+          "probability": 98.88
+        },
+        {
+          "word": " the",
+          "start": 154.55,
+          "end": 154.71,
+          "probability": 99.4
+        },
+        {
+          "word": " edge.",
+          "start": 154.71,
+          "end": 154.99,
+          "probability": 98.52
+        }
+      ]
+    },
+    {
+      "seg_id": 38,
+      "seek": 13554,
+      "start": 155.43,
+      "end": 158.21,
+      "text": " Some have suggested this feedback loop could be removed",
+      "words": [
+        {
+          "word": " Some",
+          "start": 155.43,
+          "end": 155.61,
+          "probability": 99.1
+        },
+        {
+          "word": " have",
+          "start": 155.61,
+          "end": 155.73,
+          "probability": 97.72
+        },
+        {
+          "word": " suggested",
+          "start": 155.73,
+          "end": 156.25,
+          "probability": 99.47
+        },
+        {
+          "word": " this",
+          "start": 156.25,
+          "end": 156.59,
+          "probability": 98.63
+        },
+        {
+          "word": " feedback",
+          "start": 156.59,
+          "end": 156.93,
+          "probability": 98.88
+        },
+        {
+          "word": " loop",
+          "start": 156.93,
+          "end": 157.37,
+          "probability": 99.18
+        },
+        {
+          "word": " could",
+          "start": 157.37,
+          "end": 157.65,
+          "probability": 99.38
+        },
+        {
+          "word": " be",
+          "start": 157.65,
+          "end": 157.81,
+          "probability": 99.9
+        },
+        {
+          "word": " removed",
+          "start": 157.81,
+          "end": 158.21,
+          "probability": 99.86
+        }
+      ]
+    },
+    {
+      "seg_id": 39,
+      "seek": 13554,
+      "start": 158.21,
+      "end": 160.95,
+      "text": " by eliminating government assistance programs altogether.",
+      "words": [
+        {
+          "word": " by",
+          "start": 158.21,
+          "end": 158.53,
+          "probability": 99.28
+        },
+        {
+          "word": " eliminating",
+          "start": 158.53,
+          "end": 158.91,
+          "probability": 99.52
+        },
+        {
+          "word": " government",
+          "start": 158.91,
+          "end": 159.31,
+          "probability": 96.69
+        },
+        {
+          "word": " assistance",
+          "start": 159.31,
+          "end": 159.63,
+          "probability": 97.63
+        },
+        {
+          "word": " programs",
+          "start": 159.63,
+          "end": 160.31,
+          "probability": 99.3
+        },
+        {
+          "word": " altogether.",
+          "start": 160.31,
+          "end": 160.95,
+          "probability": 80.81
+        }
+      ]
+    },
+    {
+      "seg_id": 40,
+      "seek": 13554,
+      "start": 161.51,
+      "end": 165.07,
+      "text": " But most agree this solution is neither realistic nor humane.",
+      "words": [
+        {
+          "word": " But",
+          "start": 161.51,
+          "end": 161.79,
+          "probability": 99.38
+        },
+        {
+          "word": " most",
+          "start": 161.79,
+          "end": 162.07,
+          "probability": 97.74
+        },
+        {
+          "word": " agree",
+          "start": 162.07,
+          "end": 162.43,
+          "probability": 98.67
+        },
+        {
+          "word": " this",
+          "start": 162.43,
+          "end": 162.71,
+          "probability": 92.14
+        },
+        {
+          "word": " solution",
+          "start": 162.71,
+          "end": 163.09,
+          "probability": 99.75
+        },
+        {
+          "word": " is",
+          "start": 163.09,
+          "end": 163.31,
+          "probability": 99.69
+        },
+        {
+          "word": " neither",
+          "start": 163.31,
+          "end": 163.51,
+          "probability": 99.84
+        },
+        {
+          "word": " realistic",
+          "start": 163.51,
+          "end": 164.03,
+          "probability": 99.9
+        },
+        {
+          "word": " nor",
+          "start": 164.03,
+          "end": 164.53,
+          "probability": 95.67
+        },
+        {
+          "word": " humane.",
+          "start": 164.53,
+          "end": 165.07,
+          "probability": 99.71
+        }
+      ]
+    },
+    {
+      "seg_id": 41,
+      "seek": 13554,
+      "start": 165.61,
+      "end": 167.27,
+      "text": " So how can we redesign benefits",
+      "words": [
+        {
+          "word": " So",
+          "start": 165.61,
+          "end": 165.83,
+          "probability": 99.38
+        },
+        {
+          "word": " how",
+          "start": 165.83,
+          "end": 166.03,
+          "probability": 90.79
+        },
+        {
+          "word": " can",
+          "start": 166.03,
+          "end": 166.19,
+          "probability": 99.59
+        },
+        {
+          "word": " we",
+          "start": 166.19,
+          "end": 166.33,
+          "probability": 99.91
+        },
+        {
+          "word": " redesign",
+          "start": 166.33,
+          "end": 166.69,
+          "probability": 99.39
+        },
+        {
+          "word": " benefits",
+          "start": 166.69,
+          "end": 167.27,
+          "probability": 99.84
+        }
+      ]
+    },
+    {
+      "seg_id": 42,
+      "seek": 13554,
+      "start": 167.27,
+      "end": 169.55,
+      "text": " in a way that doesn't penalize people for working?",
+      "words": [
+        {
+          "word": " in",
+          "start": 167.27,
+          "end": 167.59,
+          "probability": 99.42
+        },
+        {
+          "word": " a",
+          "start": 167.59,
+          "end": 167.69,
+          "probability": 99.84
+        },
+        {
+          "word": " way",
+          "start": 167.69,
+          "end": 167.81,
+          "probability": 99.95
+        },
+        {
+          "word": " that",
+          "start": 167.81,
+          "end": 167.97,
+          "probability": 99.95
+        },
+        {
+          "word": " doesn't",
+          "start": 167.97,
+          "end": 168.31,
+          "probability": 99.8
+        },
+        {
+          "word": " penalize",
+          "start": 168.31,
+          "end": 168.79,
+          "probability": 99.3
+        },
+        {
+          "word": " people",
+          "start": 168.79,
+          "end": 169.07,
+          "probability": 99.89
+        },
+        {
+          "word": " for",
+          "start": 169.07,
+          "end": 169.27,
+          "probability": 99.41
+        },
+        {
+          "word": " working?",
+          "start": 169.27,
+          "end": 169.55,
+          "probability": 99.84
+        }
+      ]
+    },
+    {
+      "seg_id": 43,
+      "seek": 16246,
+      "start": 169.55,
+      "end": 173.45,
+      "text": " Many countries have tried different ways to circumvent this problem.",
+      "words": [
+        {
+          "word": " Many",
+          "start": 169.55,
+          "end": 170.75,
+          "probability": 67.53
+        },
+        {
+          "word": " countries",
+          "start": 170.75,
+          "end": 171.11,
+          "probability": 99.25
+        },
+        {
+          "word": " have",
+          "start": 171.11,
+          "end": 171.31,
+          "probability": 98.86
+        },
+        {
+          "word": " tried",
+          "start": 171.31,
+          "end": 171.55,
+          "probability": 99.7
+        },
+        {
+          "word": " different",
+          "start": 171.55,
+          "end": 171.87,
+          "probability": 99.48
+        },
+        {
+          "word": " ways",
+          "start": 171.87,
+          "end": 172.15,
+          "probability": 99.63
+        },
+        {
+          "word": " to",
+          "start": 172.15,
+          "end": 172.37,
+          "probability": 99.69
+        },
+        {
+          "word": " circumvent",
+          "start": 172.37,
+          "end": 172.81,
+          "probability": 99.93
+        },
+        {
+          "word": " this",
+          "start": 172.81,
+          "end": 173.03,
+          "probability": 99.63
+        },
+        {
+          "word": " problem.",
+          "start": 173.03,
+          "end": 173.45,
+          "probability": 99.85
+        }
+      ]
+    },
+    {
+      "seg_id": 44,
+      "seek": 16246,
+      "start": 174.13,
+      "end": 179.05,
+      "text": " Some allow people to continue receiving benefits for a given period after finding a job,",
+      "words": [
+        {
+          "word": " Some",
+          "start": 174.13,
+          "end": 174.39,
+          "probability": 99.18
+        },
+        {
+          "word": " allow",
+          "start": 174.39,
+          "end": 174.75,
+          "probability": 98.68
+        },
+        {
+          "word": " people",
+          "start": 174.75,
+          "end": 175.03,
+          "probability": 99.88
+        },
+        {
+          "word": " to",
+          "start": 175.03,
+          "end": 175.19,
+          "probability": 99.71
+        },
+        {
+          "word": " continue",
+          "start": 175.19,
+          "end": 175.57,
+          "probability": 99.75
+        },
+        {
+          "word": " receiving",
+          "start": 175.57,
+          "end": 175.97,
+          "probability": 99.54
+        },
+        {
+          "word": " benefits",
+          "start": 175.97,
+          "end": 176.51,
+          "probability": 99.8
+        },
+        {
+          "word": " for",
+          "start": 176.51,
+          "end": 176.97,
+          "probability": 95.99
+        },
+        {
+          "word": " a",
+          "start": 176.97,
+          "end": 177.11,
+          "probability": 98.94
+        },
+        {
+          "word": " given",
+          "start": 177.11,
+          "end": 177.25,
+          "probability": 99.86
+        },
+        {
+          "word": " period",
+          "start": 177.25,
+          "end": 177.73,
+          "probability": 99.89
+        },
+        {
+          "word": " after",
+          "start": 177.73,
+          "end": 178.13,
+          "probability": 96.46
+        },
+        {
+          "word": " finding",
+          "start": 178.13,
+          "end": 178.49,
+          "probability": 99.54
+        },
+        {
+          "word": " a",
+          "start": 178.49,
+          "end": 178.65,
+          "probability": 99.89
+        },
+        {
+          "word": " job,",
+          "start": 178.65,
+          "end": 179.05,
+          "probability": 99.94
+        }
+      ]
+    },
+    {
+      "seg_id": 45,
+      "seek": 16246,
+      "start": 179.15,
+      "end": 182.79,
+      "text": " while others phase out benefits gradually as income increases.",
+      "words": [
+        {
+          "word": " while",
+          "start": 179.15,
+          "end": 179.57,
+          "probability": 99.63
+        },
+        {
+          "word": " others",
+          "start": 179.57,
+          "end": 179.93,
+          "probability": 98.02
+        },
+        {
+          "word": " phase",
+          "start": 179.93,
+          "end": 180.29,
+          "probability": 95.08
+        },
+        {
+          "word": " out",
+          "start": 180.29,
+          "end": 180.53,
+          "probability": 91.39
+        },
+        {
+          "word": " benefits",
+          "start": 180.53,
+          "end": 180.93,
+          "probability": 99.7
+        },
+        {
+          "word": " gradually",
+          "start": 180.93,
+          "end": 181.55,
+          "probability": 98.55
+        },
+        {
+          "word": " as",
+          "start": 181.55,
+          "end": 181.95,
+          "probability": 85.5
+        },
+        {
+          "word": " income",
+          "start": 181.95,
+          "end": 182.29,
+          "probability": 99.61
+        },
+        {
+          "word": " increases.",
+          "start": 182.29,
+          "end": 182.79,
+          "probability": 99.9
+        }
+      ]
+    },
+    {
+      "seg_id": 46,
+      "seek": 16246,
+      "start": 183.63,
+      "end": 186.53,
+      "text": " These policies still remove some financial incentive to work,",
+      "words": [
+        {
+          "word": " These",
+          "start": 183.63,
+          "end": 183.79,
+          "probability": 99.53
+        },
+        {
+          "word": " policies",
+          "start": 183.79,
+          "end": 184.23,
+          "probability": 99.69
+        },
+        {
+          "word": " still",
+          "start": 184.23,
+          "end": 184.59,
+          "probability": 99.85
+        },
+        {
+          "word": " remove",
+          "start": 184.59,
+          "end": 184.89,
+          "probability": 96.47
+        },
+        {
+          "word": " some",
+          "start": 184.89,
+          "end": 185.13,
+          "probability": 99.87
+        },
+        {
+          "word": " financial",
+          "start": 185.13,
+          "end": 185.55,
+          "probability": 99.92
+        },
+        {
+          "word": " incentive",
+          "start": 185.55,
+          "end": 186.03,
+          "probability": 99.94
+        },
+        {
+          "word": " to",
+          "start": 186.03,
+          "end": 186.25,
+          "probability": 99.89
+        },
+        {
+          "word": " work,",
+          "start": 186.25,
+          "end": 186.53,
+          "probability": 99.96
+        }
+      ]
+    },
+    {
+      "seg_id": 47,
+      "seek": 16246,
+      "start": 186.95,
+      "end": 189.03,
+      "text": " but the risk of a welfare trap is lower.",
+      "words": [
+        {
+          "word": " but",
+          "start": 186.95,
+          "end": 187.23,
+          "probability": 99.72
+        },
+        {
+          "word": " the",
+          "start": 187.23,
+          "end": 187.33,
+          "probability": 99.79
+        },
+        {
+          "word": " risk",
+          "start": 187.33,
+          "end": 187.57,
+          "probability": 99.84
+        },
+        {
+          "word": " of",
+          "start": 187.57,
+          "end": 187.77,
+          "probability": 99.9
+        },
+        {
+          "word": " a",
+          "start": 187.77,
+          "end": 187.89,
+          "probability": 99.49
+        },
+        {
+          "word": " welfare",
+          "start": 187.89,
+          "end": 188.05,
+          "probability": 99.82
+        },
+        {
+          "word": " trap",
+          "start": 188.05,
+          "end": 188.53,
+          "probability": 99.77
+        },
+        {
+          "word": " is",
+          "start": 188.53,
+          "end": 188.79,
+          "probability": 99.93
+        },
+        {
+          "word": " lower.",
+          "start": 188.79,
+          "end": 189.03,
+          "probability": 99.92
+        }
+      ]
+    },
+    {
+      "seg_id": 48,
+      "seek": 16246,
+      "start": 190.17,
+      "end": 195.13,
+      "text": " Other governments provide benefits like education, childcare, or medical care,",
+      "words": [
+        {
+          "word": " Other",
+          "start": 190.17,
+          "end": 190.33,
+          "probability": 99.56
+        },
+        {
+          "word": " governments",
+          "start": 190.33,
+          "end": 190.71,
+          "probability": 99.68
+        },
+        {
+          "word": " provide",
+          "start": 190.71,
+          "end": 191.11,
+          "probability": 99.81
+        },
+        {
+          "word": " benefits",
+          "start": 191.11,
+          "end": 191.55,
+          "probability": 99.83
+        },
+        {
+          "word": " like",
+          "start": 191.55,
+          "end": 191.83,
+          "probability": 98.34
+        },
+        {
+          "word": " education,",
+          "start": 191.83,
+          "end": 192.41,
+          "probability": 99.12
+        },
+        {
+          "word": " childcare,",
+          "start": 193.09,
+          "end": 193.57,
+          "probability": 76.32
+        },
+        {
+          "word": " or",
+          "start": 194.21,
+          "end": 194.45,
+          "probability": 99.02
+        },
+        {
+          "word": " medical",
+          "start": 194.45,
+          "end": 194.73,
+          "probability": 99.82
+        },
+        {
+          "word": " care,",
+          "start": 194.73,
+          "end": 195.13,
+          "probability": 99.96
+        }
+      ]
+    },
+    {
+      "seg_id": 49,
+      "seek": 16246,
+      "start": 195.49,
+      "end": 197.19,
+      "text": " equally across all their citizens.",
+      "words": [
+        {
+          "word": " equally",
+          "start": 195.49,
+          "end": 195.93,
+          "probability": 99.61
+        },
+        {
+          "word": " across",
+          "start": 195.93,
+          "end": 196.27,
+          "probability": 99.88
+        },
+        {
+          "word": " all",
+          "start": 196.27,
+          "end": 196.61,
+          "probability": 99.89
+        },
+        {
+          "word": " their",
+          "start": 196.61,
+          "end": 196.75,
+          "probability": 98.85
+        },
+        {
+          "word": " citizens.",
+          "start": 196.75,
+          "end": 197.19,
+          "probability": 99.86
+        }
+      ]
+    },
+    {
+      "seg_id": 50,
+      "seek": 19010,
+      "start": 198.01,
+      "end": 201.99,
+      "text": " One proposed solution takes this idea of universal benefits even further.",
+      "words": [
+        {
+          "word": " One",
+          "start": 198.01,
+          "end": 198.63,
+          "probability": 68.48
+        },
+        {
+          "word": " proposed",
+          "start": 198.63,
+          "end": 198.93,
+          "probability": 99.62
+        },
+        {
+          "word": " solution",
+          "start": 198.93,
+          "end": 199.47,
+          "probability": 99.75
+        },
+        {
+          "word": " takes",
+          "start": 199.47,
+          "end": 199.77,
+          "probability": 98.59
+        },
+        {
+          "word": " this",
+          "start": 199.77,
+          "end": 199.99,
+          "probability": 98.33
+        },
+        {
+          "word": " idea",
+          "start": 199.99,
+          "end": 200.27,
+          "probability": 99.69
+        },
+        {
+          "word": " of",
+          "start": 200.27,
+          "end": 200.45,
+          "probability": 99.03
+        },
+        {
+          "word": " universal",
+          "start": 200.45,
+          "end": 200.75,
+          "probability": 97.53
+        },
+        {
+          "word": " benefits",
+          "start": 200.75,
+          "end": 201.25,
+          "probability": 99.58
+        },
+        {
+          "word": " even",
+          "start": 201.25,
+          "end": 201.61,
+          "probability": 99.18
+        },
+        {
+          "word": " further.",
+          "start": 201.61,
+          "end": 201.99,
+          "probability": 99.55
+        }
+      ]
+    },
+    {
+      "seg_id": 51,
+      "seek": 19010,
+      "start": 202.77,
+      "end": 206.99,
+      "text": " A universal basic income would provide a fixed benefit to all members of society,",
+      "words": [
+        {
+          "word": " A",
+          "start": 202.77,
+          "end": 202.83,
+          "probability": 94.49
+        },
+        {
+          "word": " universal",
+          "start": 202.83,
+          "end": 203.15,
+          "probability": 98.61
+        },
+        {
+          "word": " basic",
+          "start": 203.15,
+          "end": 203.49,
+          "probability": 98.9
+        },
+        {
+          "word": " income",
+          "start": 203.49,
+          "end": 204.01,
+          "probability": 99.79
+        },
+        {
+          "word": " would",
+          "start": 204.01,
+          "end": 204.39,
+          "probability": 97.75
+        },
+        {
+          "word": " provide",
+          "start": 204.39,
+          "end": 204.69,
+          "probability": 99.82
+        },
+        {
+          "word": " a",
+          "start": 204.69,
+          "end": 204.87,
+          "probability": 99.79
+        },
+        {
+          "word": " fixed",
+          "start": 204.87,
+          "end": 205.07,
+          "probability": 99.74
+        },
+        {
+          "word": " benefit",
+          "start": 205.07,
+          "end": 205.55,
+          "probability": 99.75
+        },
+        {
+          "word": " to",
+          "start": 205.55,
+          "end": 205.79,
+          "probability": 99.66
+        },
+        {
+          "word": " all",
+          "start": 205.79,
+          "end": 205.99,
+          "probability": 99.88
+        },
+        {
+          "word": " members",
+          "start": 205.99,
+          "end": 206.23,
+          "probability": 99.72
+        },
+        {
+          "word": " of",
+          "start": 206.23,
+          "end": 206.47,
+          "probability": 99.92
+        },
+        {
+          "word": " society,",
+          "start": 206.47,
+          "end": 206.99,
+          "probability": 99.81
+        }
+      ]
+    },
+    {
+      "seg_id": 52,
+      "seek": 19010,
+      "start": 207.31,
+      "end": 209.51,
+      "text": " regardless of wealth or employment status.",
+      "words": [
+        {
+          "word": " regardless",
+          "start": 207.31,
+          "end": 207.65,
+          "probability": 99.9
+        },
+        {
+          "word": " of",
+          "start": 207.65,
+          "end": 208.05,
+          "probability": 99.85
+        },
+        {
+          "word": " wealth",
+          "start": 208.05,
+          "end": 208.27,
+          "probability": 99.42
+        },
+        {
+          "word": " or",
+          "start": 208.27,
+          "end": 208.67,
+          "probability": 97.93
+        },
+        {
+          "word": " employment",
+          "start": 208.67,
+          "end": 209.03,
+          "probability": 99.72
+        },
+        {
+          "word": " status.",
+          "start": 209.03,
+          "end": 209.51,
+          "probability": 99.95
+        }
+      ]
+    },
+    {
+      "seg_id": 53,
+      "seek": 19010,
+      "start": 209.93,
+      "end": 213.41,
+      "text": " This is the only known policy that could entirely remove welfare traps,",
+      "words": [
+        {
+          "word": " This",
+          "start": 209.93,
+          "end": 210.05,
+          "probability": 99.65
+        },
+        {
+          "word": " is",
+          "start": 210.05,
+          "end": 210.17,
+          "probability": 99.86
+        },
+        {
+          "word": " the",
+          "start": 210.17,
+          "end": 210.31,
+          "probability": 99.73
+        },
+        {
+          "word": " only",
+          "start": 210.31,
+          "end": 210.61,
+          "probability": 99.91
+        },
+        {
+          "word": " known",
+          "start": 210.61,
+          "end": 210.85,
+          "probability": 99.81
+        },
+        {
+          "word": " policy",
+          "start": 210.85,
+          "end": 211.31,
+          "probability": 99.87
+        },
+        {
+          "word": " that",
+          "start": 211.31,
+          "end": 211.59,
+          "probability": 99.72
+        },
+        {
+          "word": " could",
+          "start": 211.59,
+          "end": 211.73,
+          "probability": 97.51
+        },
+        {
+          "word": " entirely",
+          "start": 211.73,
+          "end": 212.17,
+          "probability": 99.6
+        },
+        {
+          "word": " remove",
+          "start": 212.17,
+          "end": 212.59,
+          "probability": 99.64
+        },
+        {
+          "word": " welfare",
+          "start": 212.59,
+          "end": 212.93,
+          "probability": 99.77
+        },
+        {
+          "word": " traps,",
+          "start": 212.93,
+          "end": 213.41,
+          "probability": 98.93
+        }
+      ]
+    },
+    {
+      "seg_id": 54,
+      "seek": 19010,
+      "start": 213.67,
+      "end": 217.53,
+      "text": " since any earned wages would supplement the benefit rather than replace it.",
+      "words": [
+        {
+          "word": " since",
+          "start": 213.67,
+          "end": 213.91,
+          "probability": 99.65
+        },
+        {
+          "word": " any",
+          "start": 213.91,
+          "end": 214.21,
+          "probability": 99.54
+        },
+        {
+          "word": " earned",
+          "start": 214.21,
+          "end": 214.51,
+          "probability": 97.38
+        },
+        {
+          "word": " wages",
+          "start": 214.51,
+          "end": 214.93,
+          "probability": 99.91
+        },
+        {
+          "word": " would",
+          "start": 214.93,
+          "end": 215.31,
+          "probability": 99.57
+        },
+        {
+          "word": " supplement",
+          "start": 215.31,
+          "end": 215.69,
+          "probability": 99.65
+        },
+        {
+          "word": " the",
+          "start": 215.69,
+          "end": 215.91,
+          "probability": 99.77
+        },
+        {
+          "word": " benefit",
+          "start": 215.91,
+          "end": 216.31,
+          "probability": 99.55
+        },
+        {
+          "word": " rather",
+          "start": 216.31,
+          "end": 216.71,
+          "probability": 83.58
+        },
+        {
+          "word": " than",
+          "start": 216.71,
+          "end": 216.97,
+          "probability": 99.44
+        },
+        {
+          "word": " replace",
+          "start": 216.97,
+          "end": 217.29,
+          "probability": 99.93
+        },
+        {
+          "word": " it.",
+          "start": 217.29,
+          "end": 217.53,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 55,
+      "seek": 19010,
+      "start": 218.35,
+      "end": 222.79,
+      "text": " In fact, by creating a stable income floor below which no one can fall,",
+      "words": [
+        {
+          "word": " In",
+          "start": 218.35,
+          "end": 218.49,
+          "probability": 99.34
+        },
+        {
+          "word": " fact,",
+          "start": 218.49,
+          "end": 218.83,
+          "probability": 99.96
+        },
+        {
+          "word": " by",
+          "start": 219.29,
+          "end": 219.49,
+          "probability": 99.53
+        },
+        {
+          "word": " creating",
+          "start": 219.49,
+          "end": 219.83,
+          "probability": 99.89
+        },
+        {
+          "word": " a",
+          "start": 219.83,
+          "end": 219.99,
+          "probability": 99.75
+        },
+        {
+          "word": " stable",
+          "start": 219.99,
+          "end": 220.33,
+          "probability": 99.49
+        },
+        {
+          "word": " income",
+          "start": 220.33,
+          "end": 220.71,
+          "probability": 99.55
+        },
+        {
+          "word": " floor",
+          "start": 220.71,
+          "end": 221.15,
+          "probability": 99.32
+        },
+        {
+          "word": " below",
+          "start": 221.15,
+          "end": 221.51,
+          "probability": 78.0
+        },
+        {
+          "word": " which",
+          "start": 221.51,
+          "end": 221.81,
+          "probability": 99.78
+        },
+        {
+          "word": " no",
+          "start": 221.81,
+          "end": 222.07,
+          "probability": 99.31
+        },
+        {
+          "word": " one",
+          "start": 222.07,
+          "end": 222.25,
+          "probability": 98.96
+        },
+        {
+          "word": " can",
+          "start": 222.25,
+          "end": 222.41,
+          "probability": 99.3
+        },
+        {
+          "word": " fall,",
+          "start": 222.41,
+          "end": 222.79,
+          "probability": 99.1
+        }
+      ]
+    },
+    {
+      "seg_id": 56,
+      "seek": 19010,
+      "start": 223.03,
+      "end": 226.89,
+      "text": " basic income might prevent people from falling into poverty in the first place.",
+      "words": [
+        {
+          "word": " basic",
+          "start": 223.03,
+          "end": 223.31,
+          "probability": 99.37
+        },
+        {
+          "word": " income",
+          "start": 223.31,
+          "end": 223.79,
+          "probability": 99.96
+        },
+        {
+          "word": " might",
+          "start": 223.79,
+          "end": 224.03,
+          "probability": 99.69
+        },
+        {
+          "word": " prevent",
+          "start": 224.03,
+          "end": 224.31,
+          "probability": 99.84
+        },
+        {
+          "word": " people",
+          "start": 224.31,
+          "end": 224.69,
+          "probability": 99.91
+        },
+        {
+          "word": " from",
+          "start": 224.69,
+          "end": 225.11,
+          "probability": 99.51
+        },
+        {
+          "word": " falling",
+          "start": 225.11,
+          "end": 225.43,
+          "probability": 99.55
+        },
+        {
+          "word": " into",
+          "start": 225.43,
+          "end": 225.61,
+          "probability": 99.13
+        },
+        {
+          "word": " poverty",
+          "start": 225.61,
+          "end": 225.95,
+          "probability": 99.95
+        },
+        {
+          "word": " in",
+          "start": 225.95,
+          "end": 226.19,
+          "probability": 99.71
+        },
+        {
+          "word": " the",
+          "start": 226.19,
+          "end": 226.29,
+          "probability": 99.92
+        },
+        {
+          "word": " first",
+          "start": 226.29,
+          "end": 226.49,
+          "probability": 99.88
+        },
+        {
+          "word": " place.",
+          "start": 226.49,
+          "end": 226.89,
+          "probability": 99.97
+        }
+      ]
+    },
+    {
+      "seg_id": 57,
+      "seek": 21980,
+      "start": 226.89,
+      "end": 231.91,
+      "text": " Numerous economists and thinkers have championed this idea since the 18th century,",
+      "words": [
+        {
+          "word": " Numerous",
+          "start": 226.89,
+          "end": 228.09,
+          "probability": 68.61
+        },
+        {
+          "word": " economists",
+          "start": 228.09,
+          "end": 228.39,
+          "probability": 99.48
+        },
+        {
+          "word": " and",
+          "start": 228.39,
+          "end": 228.89,
+          "probability": 98.96
+        },
+        {
+          "word": " thinkers",
+          "start": 228.89,
+          "end": 229.19,
+          "probability": 98.9
+        },
+        {
+          "word": " have",
+          "start": 229.19,
+          "end": 229.47,
+          "probability": 99.49
+        },
+        {
+          "word": " championed",
+          "start": 229.47,
+          "end": 230.01,
+          "probability": 99.79
+        },
+        {
+          "word": " this",
+          "start": 230.01,
+          "end": 230.15,
+          "probability": 99.17
+        },
+        {
+          "word": " idea",
+          "start": 230.15,
+          "end": 230.49,
+          "probability": 99.82
+        },
+        {
+          "word": " since",
+          "start": 230.49,
+          "end": 230.91,
+          "probability": 99.41
+        },
+        {
+          "word": " the",
+          "start": 230.91,
+          "end": 231.11,
+          "probability": 99.83
+        },
+        {
+          "word": " 18th",
+          "start": 231.11,
+          "end": 231.59,
+          "probability": 96.51
+        },
+        {
+          "word": " century,",
+          "start": 231.59,
+          "end": 231.91,
+          "probability": 96.95
+        }
+      ]
+    },
+    {
+      "seg_id": 58,
+      "seek": 21980,
+      "start": 232.33,
+      "end": 236.07,
+      "text": " but for now, universal basic income remains largely hypothetical.",
+      "words": [
+        {
+          "word": " but",
+          "start": 232.33,
+          "end": 232.69,
+          "probability": 99.56
+        },
+        {
+          "word": " for",
+          "start": 232.69,
+          "end": 232.87,
+          "probability": 97.2
+        },
+        {
+          "word": " now,",
+          "start": 232.87,
+          "end": 233.15,
+          "probability": 99.95
+        },
+        {
+          "word": " universal",
+          "start": 233.49,
+          "end": 233.79,
+          "probability": 97.88
+        },
+        {
+          "word": " basic",
+          "start": 233.79,
+          "end": 234.19,
+          "probability": 99.79
+        },
+        {
+          "word": " income",
+          "start": 234.19,
+          "end": 234.65,
+          "probability": 99.7
+        },
+        {
+          "word": " remains",
+          "start": 234.65,
+          "end": 235.15,
+          "probability": 99.6
+        },
+        {
+          "word": " largely",
+          "start": 235.15,
+          "end": 235.63,
+          "probability": 99.92
+        },
+        {
+          "word": " hypothetical.",
+          "start": 235.63,
+          "end": 236.07,
+          "probability": 99.91
+        }
+      ]
+    },
+    {
+      "seg_id": 59,
+      "seek": 21980,
+      "start": 237.33,
+      "end": 240.11,
+      "text": " Although it's been tried in some places on a limited scale,",
+      "words": [
+        {
+          "word": " Although",
+          "start": 237.33,
+          "end": 237.69,
+          "probability": 99.32
+        },
+        {
+          "word": " it's",
+          "start": 237.69,
+          "end": 237.91,
+          "probability": 97.8
+        },
+        {
+          "word": " been",
+          "start": 237.91,
+          "end": 238.07,
+          "probability": 99.76
+        },
+        {
+          "word": " tried",
+          "start": 238.07,
+          "end": 238.33,
+          "probability": 99.8
+        },
+        {
+          "word": " in",
+          "start": 238.33,
+          "end": 238.51,
+          "probability": 99.24
+        },
+        {
+          "word": " some",
+          "start": 238.51,
+          "end": 238.69,
+          "probability": 99.92
+        },
+        {
+          "word": " places",
+          "start": 238.69,
+          "end": 239.05,
+          "probability": 99.59
+        },
+        {
+          "word": " on",
+          "start": 239.05,
+          "end": 239.33,
+          "probability": 99.54
+        },
+        {
+          "word": " a",
+          "start": 239.33,
+          "end": 239.45,
+          "probability": 99.76
+        },
+        {
+          "word": " limited",
+          "start": 239.45,
+          "end": 239.63,
+          "probability": 99.92
+        },
+        {
+          "word": " scale,",
+          "start": 239.63,
+          "end": 240.11,
+          "probability": 99.75
+        }
+      ]
+    },
+    {
+      "seg_id": 60,
+      "seek": 21980,
+      "start": 240.69,
+      "end": 244.57,
+      "text": " these local experiments don't tell us much about how the policy would play out",
+      "words": [
+        {
+          "word": " these",
+          "start": 240.69,
+          "end": 240.85,
+          "probability": 99.68
+        },
+        {
+          "word": " local",
+          "start": 240.85,
+          "end": 241.15,
+          "probability": 99.64
+        },
+        {
+          "word": " experiments",
+          "start": 241.15,
+          "end": 241.73,
+          "probability": 99.71
+        },
+        {
+          "word": " don't",
+          "start": 241.73,
+          "end": 242.11,
+          "probability": 99.92
+        },
+        {
+          "word": " tell",
+          "start": 242.11,
+          "end": 242.27,
+          "probability": 99.88
+        },
+        {
+          "word": " us",
+          "start": 242.27,
+          "end": 242.45,
+          "probability": 96.5
+        },
+        {
+          "word": " much",
+          "start": 242.45,
+          "end": 242.71,
+          "probability": 99.86
+        },
+        {
+          "word": " about",
+          "start": 242.71,
+          "end": 242.99,
+          "probability": 99.61
+        },
+        {
+          "word": " how",
+          "start": 242.99,
+          "end": 243.35,
+          "probability": 99.85
+        },
+        {
+          "word": " the",
+          "start": 243.35,
+          "end": 243.49,
+          "probability": 99.72
+        },
+        {
+          "word": " policy",
+          "start": 243.49,
+          "end": 243.91,
+          "probability": 99.65
+        },
+        {
+          "word": " would",
+          "start": 243.91,
+          "end": 244.11,
+          "probability": 99.58
+        },
+        {
+          "word": " play",
+          "start": 244.11,
+          "end": 244.35,
+          "probability": 99.66
+        },
+        {
+          "word": " out",
+          "start": 244.35,
+          "end": 244.57,
+          "probability": 99.85
+        }
+      ]
+    },
+    {
+      "seg_id": 61,
+      "seek": 21980,
+      "start": 244.57,
+      "end": 246.85,
+      "text": " across an entire nation or a planet.",
+      "words": [
+        {
+          "word": " across",
+          "start": 244.57,
+          "end": 244.89,
+          "probability": 99.06
+        },
+        {
+          "word": " an",
+          "start": 244.89,
+          "end": 245.17,
+          "probability": 99.09
+        },
+        {
+          "word": " entire",
+          "start": 245.17,
+          "end": 245.45,
+          "probability": 99.98
+        },
+        {
+          "word": " nation",
+          "start": 245.45,
+          "end": 245.87,
+          "probability": 99.75
+        },
+        {
+          "word": " or",
+          "start": 245.87,
+          "end": 246.41,
+          "probability": 73.72
+        },
+        {
+          "word": " a",
+          "start": 246.41,
+          "end": 246.57,
+          "probability": 99.14
+        },
+        {
+          "word": " planet.",
+          "start": 246.57,
+          "end": 246.85,
+          "probability": 99.85
+        }
+      ]
+    },
+    {
+      "seg_id": 62,
+      "seek": 21980,
+      "start": 247.67,
+      "end": 249.47,
+      "text": " Whatever strategy governments pursue,",
+      "words": [
+        {
+          "word": " Whatever",
+          "start": 247.67,
+          "end": 248.01,
+          "probability": 99.38
+        },
+        {
+          "word": " strategy",
+          "start": 248.01,
+          "end": 248.49,
+          "probability": 99.42
+        },
+        {
+          "word": " governments",
+          "start": 248.49,
+          "end": 248.91,
+          "probability": 99.43
+        },
+        {
+          "word": " pursue,",
+          "start": 248.91,
+          "end": 249.47,
+          "probability": 99.54
+        }
+      ]
+    },
+    {
+      "seg_id": 63,
+      "seek": 21980,
+      "start": 250.11,
+      "end": 254.21,
+      "text": " solving the welfare trap requires respecting people's agency and autonomy.",
+      "words": [
+        {
+          "word": " solving",
+          "start": 250.11,
+          "end": 250.29,
+          "probability": 97.9
+        },
+        {
+          "word": " the",
+          "start": 250.29,
+          "end": 250.49,
+          "probability": 68.08
+        },
+        {
+          "word": " welfare",
+          "start": 250.49,
+          "end": 250.69,
+          "probability": 99.27
+        },
+        {
+          "word": " trap",
+          "start": 250.69,
+          "end": 251.07,
+          "probability": 99.87
+        },
+        {
+          "word": " requires",
+          "start": 251.07,
+          "end": 251.55,
+          "probability": 99.62
+        },
+        {
+          "word": " respecting",
+          "start": 251.55,
+          "end": 252.17,
+          "probability": 98.31
+        },
+        {
+          "word": " people's",
+          "start": 252.17,
+          "end": 252.67,
+          "probability": 99.37
+        },
+        {
+          "word": " agency",
+          "start": 252.67,
+          "end": 253.11,
+          "probability": 99.85
+        },
+        {
+          "word": " and",
+          "start": 253.11,
+          "end": 253.71,
+          "probability": 99.52
+        },
+        {
+          "word": " autonomy.",
+          "start": 253.71,
+          "end": 254.21,
+          "probability": 99.96
+        }
+      ]
+    },
+    {
+      "seg_id": 64,
+      "seek": 24712,
+      "start": 255.11,
+      "end": 260.97,
+      "text": " Only by empowering individuals to create long-term change in their lives and communities can",
+      "words": [
+        {
+          "word": " Only",
+          "start": 255.11,
+          "end": 255.71,
+          "probability": 44.8
+        },
+        {
+          "word": " by",
+          "start": 255.71,
+          "end": 255.97,
+          "probability": 99.73
+        },
+        {
+          "word": " empowering",
+          "start": 255.97,
+          "end": 256.39,
+          "probability": 99.52
+        },
+        {
+          "word": " individuals",
+          "start": 256.39,
+          "end": 256.97,
+          "probability": 99.77
+        },
+        {
+          "word": " to",
+          "start": 256.97,
+          "end": 257.33,
+          "probability": 98.02
+        },
+        {
+          "word": " create",
+          "start": 257.33,
+          "end": 257.63,
+          "probability": 99.76
+        },
+        {
+          "word": " long",
+          "start": 257.63,
+          "end": 257.95,
+          "probability": 99.72
+        },
+        {
+          "word": "-term",
+          "start": 257.95,
+          "end": 258.19,
+          "probability": 96.51
+        },
+        {
+          "word": " change",
+          "start": 258.19,
+          "end": 258.53,
+          "probability": 99.48
+        },
+        {
+          "word": " in",
+          "start": 258.53,
+          "end": 258.73,
+          "probability": 99.83
+        },
+        {
+          "word": " their",
+          "start": 258.73,
+          "end": 258.85,
+          "probability": 99.87
+        },
+        {
+          "word": " lives",
+          "start": 258.85,
+          "end": 259.21,
+          "probability": 99.9
+        },
+        {
+          "word": " and",
+          "start": 259.21,
+          "end": 259.53,
+          "probability": 97.2
+        },
+        {
+          "word": " communities",
+          "start": 259.53,
+          "end": 260.07,
+          "probability": 99.65
+        },
+        {
+          "word": " can",
+          "start": 260.07,
+          "end": 260.97,
+          "probability": 74.47
+        }
+      ]
+    },
+    {
+      "seg_id": 65,
+      "seek": 24712,
+      "start": 260.97,
+      "end": 263.41,
+      "text": " we begin to break the cycle of poverty.",
+      "words": [
+        {
+          "word": " we",
+          "start": 260.97,
+          "end": 261.11,
+          "probability": 99.8
+        },
+        {
+          "word": " begin",
+          "start": 261.11,
+          "end": 261.41,
+          "probability": 99.45
+        },
+        {
+          "word": " to",
+          "start": 261.41,
+          "end": 261.57,
+          "probability": 99.55
+        },
+        {
+          "word": " break",
+          "start": 261.57,
+          "end": 261.75,
+          "probability": 99.05
+        },
+        {
+          "word": " the",
+          "start": 261.75,
+          "end": 261.91,
+          "probability": 99.69
+        },
+        {
+          "word": " cycle",
+          "start": 261.91,
+          "end": 262.21,
+          "probability": 99.92
+        },
+        {
+          "word": " of",
+          "start": 262.21,
+          "end": 263.05,
+          "probability": 98.74
+        },
+        {
+          "word": " poverty.",
+          "start": 263.05,
+          "end": 263.41,
+          "probability": 99.57
+        }
+      ]
+    },
+    {
+      "seg_id": 66,
+      "seek": 24712,
+      "start": 265.58,
+      "end": 269.26,
+      "text": " Agency is a type of power that comes from the marriage of action and choice.",
+      "words": [
+        {
+          "word": " Agency",
+          "start": 265.58,
+          "end": 265.92,
+          "probability": 84.56
+        },
+        {
+          "word": " is",
+          "start": 265.92,
+          "end": 266.24,
+          "probability": 98.44
+        },
+        {
+          "word": " a",
+          "start": 266.24,
+          "end": 266.32,
+          "probability": 98.69
+        },
+        {
+          "word": " type",
+          "start": 266.32,
+          "end": 266.52,
+          "probability": 99.71
+        },
+        {
+          "word": " of",
+          "start": 266.52,
+          "end": 266.66,
+          "probability": 99.92
+        },
+        {
+          "word": " power",
+          "start": 266.66,
+          "end": 266.98,
+          "probability": 99.75
+        },
+        {
+          "word": " that",
+          "start": 266.98,
+          "end": 267.18,
+          "probability": 99.69
+        },
+        {
+          "word": " comes",
+          "start": 267.18,
+          "end": 267.42,
+          "probability": 99.83
+        },
+        {
+          "word": " from",
+          "start": 267.42,
+          "end": 267.62,
+          "probability": 99.85
+        },
+        {
+          "word": " the",
+          "start": 267.62,
+          "end": 267.74,
+          "probability": 98.97
+        },
+        {
+          "word": " marriage",
+          "start": 267.74,
+          "end": 268.0,
+          "probability": 99.4
+        },
+        {
+          "word": " of",
+          "start": 268.0,
+          "end": 268.2,
+          "probability": 99.74
+        },
+        {
+          "word": " action",
+          "start": 268.2,
+          "end": 268.58,
+          "probability": 99.65
+        },
+        {
+          "word": " and",
+          "start": 268.58,
+          "end": 268.92,
+          "probability": 99.59
+        },
+        {
+          "word": " choice.",
+          "start": 268.92,
+          "end": 269.26,
+          "probability": 99.8
+        }
+      ]
+    },
+    {
+      "seg_id": 67,
+      "seek": 24712,
+      "start": 269.96,
+      "end": 271.3,
+      "text": " But what exactly is power?",
+      "words": [
+        {
+          "word": " But",
+          "start": 269.96,
+          "end": 270.08,
+          "probability": 97.89
+        },
+        {
+          "word": " what",
+          "start": 270.08,
+          "end": 270.2,
+          "probability": 98.67
+        },
+        {
+          "word": " exactly",
+          "start": 270.2,
+          "end": 270.6,
+          "probability": 99.56
+        },
+        {
+          "word": " is",
+          "start": 270.6,
+          "end": 270.98,
+          "probability": 97.25
+        },
+        {
+          "word": " power?",
+          "start": 270.98,
+          "end": 271.3,
+          "probability": 98.71
+        }
+      ]
+    },
+    {
+      "seg_id": 68,
+      "seek": 24712,
+      "start": 271.86,
+      "end": 273.34,
+      "text": " What role does it play in society?",
+      "words": [
+        {
+          "word": " What",
+          "start": 271.86,
+          "end": 272.0,
+          "probability": 99.48
+        },
+        {
+          "word": " role",
+          "start": 272.0,
+          "end": 272.28,
+          "probability": 99.95
+        },
+        {
+          "word": " does",
+          "start": 272.28,
+          "end": 272.48,
+          "probability": 99.9
+        },
+        {
+          "word": " it",
+          "start": 272.48,
+          "end": 272.58,
+          "probability": 99.55
+        },
+        {
+          "word": " play",
+          "start": 272.58,
+          "end": 272.8,
+          "probability": 99.89
+        },
+        {
+          "word": " in",
+          "start": 272.8,
+          "end": 272.92,
+          "probability": 99.84
+        },
+        {
+          "word": " society?",
+          "start": 272.92,
+          "end": 273.34,
+          "probability": 99.88
+        }
+      ]
+    },
+    {
+      "seg_id": 69,
+      "seek": 24712,
+      "start": 274.08,
+      "end": 276.52,
+      "text": " Is there a way to acquire and use it responsibly?",
+      "words": [
+        {
+          "word": " Is",
+          "start": 274.08,
+          "end": 274.22,
+          "probability": 99.64
+        },
+        {
+          "word": " there",
+          "start": 274.22,
+          "end": 274.38,
+          "probability": 99.92
+        },
+        {
+          "word": " a",
+          "start": 274.38,
+          "end": 274.5,
+          "probability": 99.81
+        },
+        {
+          "word": " way",
+          "start": 274.5,
+          "end": 274.66,
+          "probability": 99.96
+        },
+        {
+          "word": " to",
+          "start": 274.66,
+          "end": 274.82,
+          "probability": 99.94
+        },
+        {
+          "word": " acquire",
+          "start": 274.82,
+          "end": 275.18,
+          "probability": 99.65
+        },
+        {
+          "word": " and",
+          "start": 275.18,
+          "end": 275.52,
+          "probability": 98.3
+        },
+        {
+          "word": " use",
+          "start": 275.52,
+          "end": 275.74,
+          "probability": 99.94
+        },
+        {
+          "word": " it",
+          "start": 275.74,
+          "end": 275.84,
+          "probability": 99.81
+        },
+        {
+          "word": " responsibly?",
+          "start": 275.84,
+          "end": 276.52,
+          "probability": 99.48
+        }
+      ]
+    },
+    {
+      "seg_id": 70,
+      "seek": 24712,
+      "start": 277.08,
+      "end": 278.74,
+      "text": " Learn more with this video.",
+      "words": [
+        {
+          "word": " Learn",
+          "start": 277.08,
+          "end": 277.42,
+          "probability": 99.58
+        },
+        {
+          "word": " more",
+          "start": 277.42,
+          "end": 277.78,
+          "probability": 99.93
+        },
+        {
+          "word": " with",
+          "start": 277.78,
+          "end": 278.18,
+          "probability": 98.4
+        },
+        {
+          "word": " this",
+          "start": 278.18,
+          "end": 278.42,
+          "probability": 99.62
+        },
+        {
+          "word": " video.",
+          "start": 278.42,
+          "end": 278.74,
+          "probability": 99.94
+        }
+      ]
+    }
+  ]
+}
