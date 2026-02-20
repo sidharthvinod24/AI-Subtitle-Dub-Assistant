@@ -1,0 +1,2301 @@
+{
+  "name": "Kevin_s_Small_Talk_-_The_Office_US",
+  "file_path": "c:\\Users\\coala\\OneDrive\\Documents\\Programming\\AI-Subtitle-Dub-Assistant/AUDIO/Kevin_s_Small_Talk_-_The_Office_US.wav",
+  "language": "en",
+  "duration": 152.1735,
+  "language_probability": 99.72,
+  "segments": [
+    {
+      "seg_id": 1,
+      "seek": 0,
+      "start": 6.13,
+      "end": 12.75,
+      "text": "Hey, so this isn't matching up with this, and I'm not sure which one's right. Can you just hunt down the original for me?",
+      "words": [
+        {
+          "word": " Hey,",
+          "start": 6.13,
+          "end": 6.53,
+          "probability": 73.71
+        },
+        {
+          "word": " so",
+          "start": 6.65,
+          "end": 7.25,
+          "probability": 99.21
+        },
+        {
+          "word": " this",
+          "start": 7.25,
+          "end": 8.01,
+          "probability": 93.77
+        },
+        {
+          "word": " isn't",
+          "start": 8.01,
+          "end": 8.81,
+          "probability": 97.43
+        },
+        {
+          "word": " matching",
+          "start": 8.81,
+          "end": 9.01,
+          "probability": 99.91
+        },
+        {
+          "word": " up",
+          "start": 9.01,
+          "end": 9.21,
+          "probability": 99.78
+        },
+        {
+          "word": " with",
+          "start": 9.21,
+          "end": 9.31,
+          "probability": 99.75
+        },
+        {
+          "word": " this,",
+          "start": 9.31,
+          "end": 9.59,
+          "probability": 99.78
+        },
+        {
+          "word": " and",
+          "start": 9.69,
+          "end": 9.79,
+          "probability": 94.71
+        },
+        {
+          "word": " I'm",
+          "start": 9.79,
+          "end": 9.89,
+          "probability": 99.59
+        },
+        {
+          "word": " not",
+          "start": 9.89,
+          "end": 9.99,
+          "probability": 99.95
+        },
+        {
+          "word": " sure",
+          "start": 9.99,
+          "end": 10.17,
+          "probability": 99.96
+        },
+        {
+          "word": " which",
+          "start": 10.17,
+          "end": 10.31,
+          "probability": 99.26
+        },
+        {
+          "word": " one's",
+          "start": 10.31,
+          "end": 10.53,
+          "probability": 93.8
+        },
+        {
+          "word": " right.",
+          "start": 10.53,
+          "end": 10.69,
+          "probability": 99.36
+        },
+        {
+          "word": " Can",
+          "start": 10.93,
+          "end": 11.29,
+          "probability": 97.33
+        },
+        {
+          "word": " you",
+          "start": 11.29,
+          "end": 11.39,
+          "probability": 98.9
+        },
+        {
+          "word": " just",
+          "start": 11.39,
+          "end": 11.57,
+          "probability": 99.77
+        },
+        {
+          "word": " hunt",
+          "start": 11.57,
+          "end": 11.97,
+          "probability": 96.57
+        },
+        {
+          "word": " down",
+          "start": 11.97,
+          "end": 12.11,
+          "probability": 99.81
+        },
+        {
+          "word": " the",
+          "start": 12.11,
+          "end": 12.21,
+          "probability": 99.8
+        },
+        {
+          "word": " original",
+          "start": 12.21,
+          "end": 12.41,
+          "probability": 99.61
+        },
+        {
+          "word": " for",
+          "start": 12.41,
+          "end": 12.59,
+          "probability": 96.57
+        },
+        {
+          "word": " me?",
+          "start": 12.59,
+          "end": 12.75,
+          "probability": 99.62
+        }
+      ]
+    },
+    {
+      "seg_id": 2,
+      "seek": 0,
+      "start": 13.01,
+      "end": 14.85,
+      "text": "Yes, me do. All right.",
+      "words": [
+        {
+          "word": " Yes,",
+          "start": 13.01,
+          "end": 13.37,
+          "probability": 78.26
+        },
+        {
+          "word": " me",
+          "start": 13.41,
+          "end": 13.85,
+          "probability": 99.14
+        },
+        {
+          "word": " do.",
+          "start": 13.85,
+          "end": 14.11,
+          "probability": 82.65
+        },
+        {
+          "word": " All",
+          "start": 14.33,
+          "end": 14.65,
+          "probability": 79.95
+        },
+        {
+          "word": " right.",
+          "start": 14.65,
+          "end": 14.85,
+          "probability": 99.9
+        }
+      ]
+    },
+    {
+      "seg_id": 3,
+      "seek": 0,
+      "start": 20.64,
+      "end": 23.0,
+      "text": "Hey Kev, what were you saying before about the paperwork?",
+      "words": [
+        {
+          "word": " Hey",
+          "start": 20.64,
+          "end": 21.0,
+          "probability": 96.33
+        },
+        {
+          "word": " Kev,",
+          "start": 21.0,
+          "end": 21.24,
+          "probability": 54.93
+        },
+        {
+          "word": " what",
+          "start": 21.26,
+          "end": 21.4,
+          "probability": 97.34
+        },
+        {
+          "word": " were",
+          "start": 21.4,
+          "end": 21.48,
+          "probability": 98.53
+        },
+        {
+          "word": " you",
+          "start": 21.48,
+          "end": 21.62,
+          "probability": 99.55
+        },
+        {
+          "word": " saying",
+          "start": 21.62,
+          "end": 21.8,
+          "probability": 96.79
+        },
+        {
+          "word": " before",
+          "start": 21.8,
+          "end": 22.08,
+          "probability": 99.22
+        },
+        {
+          "word": " about",
+          "start": 22.08,
+          "end": 22.42,
+          "probability": 95.29
+        },
+        {
+          "word": " the",
+          "start": 22.42,
+          "end": 22.58,
+          "probability": 99.07
+        },
+        {
+          "word": " paperwork?",
+          "start": 22.58,
+          "end": 23.0,
+          "probability": 99.11
+        }
+      ]
+    },
+    {
+      "seg_id": 4,
+      "seek": 0,
+      "start": 23.68,
+      "end": 24.58,
+      "text": "Me doing now.",
+      "words": [
+        {
+          "word": " Me",
+          "start": 23.68,
+          "end": 24.04,
+          "probability": 96.2
+        },
+        {
+          "word": " doing",
+          "start": 24.04,
+          "end": 24.34,
+          "probability": 62.38
+        },
+        {
+          "word": " now.",
+          "start": 24.34,
+          "end": 24.58,
+          "probability": 92.99
+        }
+      ]
+    },
+    {
+      "seg_id": 5,
+      "seek": 0,
+      "start": 25.32,
+      "end": 26.92,
+      "text": "Go. Stop worry.",
+      "words": [
+        {
+          "word": " Go.",
+          "start": 25.32,
+          "end": 25.68,
+          "probability": 98.33
+        },
+        {
+          "word": " Stop",
+          "start": 26.18,
+          "end": 26.54,
+          "probability": 99.6
+        },
+        {
+          "word": " worry.",
+          "start": 26.54,
+          "end": 26.92,
+          "probability": 65.55
+        }
+      ]
+    },
+    {
+      "seg_id": 6,
+      "seek": 0,
+      "start": 28.14,
+      "end": 29.36,
+      "text": "Kevin, do you feel okay?",
+      "words": [
+        {
+          "word": " Kevin,",
+          "start": 28.14,
+          "end": 28.5,
+          "probability": 94.81
+        },
+        {
+          "word": " do",
+          "start": 28.58,
+          "end": 28.72,
+          "probability": 99.4
+        },
+        {
+          "word": " you",
+          "start": 28.72,
+          "end": 28.84,
+          "probability": 99.98
+        },
+        {
+          "word": " feel",
+          "start": 28.84,
+          "end": 29.06,
+          "probability": 99.94
+        },
+        {
+          "word": " okay?",
+          "start": 29.06,
+          "end": 29.36,
+          "probability": 89.78
+        }
+      ]
+    },
+    {
+      "seg_id": 7,
+      "seek": 0,
+      "start": 29.64,
+      "end": 33.4,
+      "text": "Me feel good. Body strong. Sleep big last night.",
+      "words": [
+        {
+          "word": " Me",
+          "start": 29.64,
+          "end": 29.8,
+          "probability": 96.47
+        },
+        {
+          "word": " feel",
+          "start": 29.8,
+          "end": 30.06,
+          "probability": 99.29
+        },
+        {
+          "word": " good.",
+          "start": 30.06,
+          "end": 30.52,
+          "probability": 99.88
+        },
+        {
+          "word": " Body",
+          "start": 30.72,
+          "end": 31.08,
+          "probability": 98.72
+        },
+        {
+          "word": " strong.",
+          "start": 31.08,
+          "end": 31.32,
+          "probability": 68.85
+        },
+        {
+          "word": " Sleep",
+          "start": 31.96,
+          "end": 32.32,
+          "probability": 77.31
+        },
+        {
+          "word": " big",
+          "start": 32.32,
+          "end": 32.68,
+          "probability": 93.4
+        },
+        {
+          "word": " last",
+          "start": 32.68,
+          "end": 32.98,
+          "probability": 99.59
+        },
+        {
+          "word": " night.",
+          "start": 32.98,
+          "end": 33.4,
+          "probability": 99.98
+        }
+      ]
+    },
+    {
+      "seg_id": 8,
+      "seek": 0,
+      "start": 33.64,
+      "end": 34.88,
+      "text": "Yeah, I think we should get him to the hospital.",
+      "words": [
+        {
+          "word": " Yeah,",
+          "start": 33.64,
+          "end": 33.84,
+          "probability": 95.84
+        },
+        {
+          "word": " I",
+          "start": 33.86,
+          "end": 33.92,
+          "probability": 99.72
+        },
+        {
+          "word": " think",
+          "start": 33.92,
+          "end": 34.06,
+          "probability": 99.97
+        },
+        {
+          "word": " we",
+          "start": 34.06,
+          "end": 34.14,
+          "probability": 99.9
+        },
+        {
+          "word": " should",
+          "start": 34.14,
+          "end": 34.26,
+          "probability": 99.96
+        },
+        {
+          "word": " get",
+          "start": 34.26,
+          "end": 34.38,
+          "probability": 99.83
+        },
+        {
+          "word": " him",
+          "start": 34.38,
+          "end": 34.44,
+          "probability": 99.05
+        },
+        {
+          "word": " to",
+          "start": 34.44,
+          "end": 34.54,
+          "probability": 99.83
+        },
+        {
+          "word": " the",
+          "start": 34.54,
+          "end": 34.6,
+          "probability": 99.72
+        },
+        {
+          "word": " hospital.",
+          "start": 34.6,
+          "end": 34.88,
+          "probability": 99.67
+        }
+      ]
+    },
+    {
+      "seg_id": 9,
+      "seek": 0,
+      "start": 34.9,
+      "end": 36.28,
+      "text": "Yeah, all right, Kev, why don't you come with us?",
+      "words": [
+        {
+          "word": " Yeah,",
+          "start": 34.9,
+          "end": 35.08,
+          "probability": 88.12
+        },
+        {
+          "word": " all",
+          "start": 35.08,
+          "end": 35.22,
+          "probability": 96.24
+        },
+        {
+          "word": " right,",
+          "start": 35.22,
+          "end": 35.38,
+          "probability": 99.96
+        },
+        {
+          "word": " Kev,",
+          "start": 35.4,
+          "end": 35.58,
+          "probability": 85.96
+        },
+        {
+          "word": " why",
+          "start": 35.6,
+          "end": 35.7,
+          "probability": 97.96
+        },
+        {
+          "word": " don't",
+          "start": 35.7,
+          "end": 35.8,
+          "probability": 99.84
+        },
+        {
+          "word": " you",
+          "start": 35.8,
+          "end": 35.82,
+          "probability": 99.7
+        },
+        {
+          "word": " come",
+          "start": 35.82,
+          "end": 35.94,
+          "probability": 99.9
+        },
+        {
+          "word": " with",
+          "start": 35.94,
+          "end": 36.06,
+          "probability": 99.69
+        },
+        {
+          "word": " us?",
+          "start": 36.06,
+          "end": 36.28,
+          "probability": 99.96
+        }
+      ]
+    },
+    {
+      "seg_id": 10,
+      "seek": 0,
+      "start": 36.3,
+      "end": 39.24,
+      "text": "No, no, guys. He's fine. He's always been like that.",
+      "words": [
+        {
+          "word": " No,",
+          "start": 36.3,
+          "end": 36.5,
+          "probability": 94.01
+        },
+        {
+          "word": " no,",
+          "start": 36.56,
+          "end": 36.74,
+          "probability": 67.9
+        },
+        {
+          "word": " guys.",
+          "start": 36.76,
+          "end": 37.04,
+          "probability": 64.41
+        },
+        {
+          "word": " He's",
+          "start": 37.1,
+          "end": 37.42,
+          "probability": 82.49
+        },
+        {
+          "word": " fine.",
+          "start": 37.42,
+          "end": 37.66,
+          "probability": 98.46
+        },
+        {
+          "word": " He's",
+          "start": 38.14,
+          "end": 38.5,
+          "probability": 99.77
+        },
+        {
+          "word": " always",
+          "start": 38.5,
+          "end": 38.54,
+          "probability": 43.62
+        },
+        {
+          "word": " been",
+          "start": 38.54,
+          "end": 38.92,
+          "probability": 99.99
+        },
+        {
+          "word": " like",
+          "start": 38.92,
+          "end": 39.08,
+          "probability": 99.98
+        },
+        {
+          "word": " that.",
+          "start": 39.08,
+          "end": 39.24,
+          "probability": 99.88
+        }
+      ]
+    },
+    {
+      "seg_id": 11,
+      "seek": 0,
+      "start": 39.32,
+      "end": 40.08,
+      "text": "No, he hasn't.",
+      "words": [
+        {
+          "word": " No,",
+          "start": 39.32,
+          "end": 39.46,
+          "probability": 99.6
+        },
+        {
+          "word": " he",
+          "start": 39.48,
+          "end": 39.58,
+          "probability": 99.95
+        },
+        {
+          "word": " hasn't.",
+          "start": 39.58,
+          "end": 40.08,
+          "probability": 99.95
+        }
+      ]
+    },
+    {
+      "seg_id": 12,
+      "seek": 2848,
+      "start": 40.38,
+      "end": 42.82,
+      "text": "I mean, he's gotten worse over the years.",
+      "words": [
+        {
+          "word": " I",
+          "start": 40.38,
+          "end": 40.66,
+          "probability": 71.02
+        },
+        {
+          "word": " mean,",
+          "start": 40.66,
+          "end": 40.9,
+          "probability": 99.76
+        },
+        {
+          "word": " he's",
+          "start": 40.92,
+          "end": 41.4,
+          "probability": 99.54
+        },
+        {
+          "word": " gotten",
+          "start": 41.4,
+          "end": 41.6,
+          "probability": 99.31
+        },
+        {
+          "word": " worse",
+          "start": 41.6,
+          "end": 41.94,
+          "probability": 99.7
+        },
+        {
+          "word": " over",
+          "start": 41.94,
+          "end": 42.32,
+          "probability": 99.65
+        },
+        {
+          "word": " the",
+          "start": 42.32,
+          "end": 42.48,
+          "probability": 99.94
+        },
+        {
+          "word": " years.",
+          "start": 42.48,
+          "end": 42.82,
+          "probability": 99.95
+        }
+      ]
+    },
+    {
+      "seg_id": 13,
+      "seek": 2848,
+      "start": 43.04,
+      "end": 44.28,
+      "text": "He's making a statement.",
+      "words": [
+        {
+          "word": " He's",
+          "start": 43.04,
+          "end": 43.54,
+          "probability": 86.94
+        },
+        {
+          "word": " making",
+          "start": 43.54,
+          "end": 43.72,
+          "probability": 96.74
+        },
+        {
+          "word": " a",
+          "start": 43.72,
+          "end": 43.88,
+          "probability": 99.92
+        },
+        {
+          "word": " statement.",
+          "start": 43.88,
+          "end": 44.28,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 14,
+      "seek": 2848,
+      "start": 44.48,
+      "end": 46.8,
+      "text": "It's an ironic comment on our expectations of him.",
+      "words": [
+        {
+          "word": " It's",
+          "start": 44.48,
+          "end": 44.76,
+          "probability": 99.61
+        },
+        {
+          "word": " an",
+          "start": 44.76,
+          "end": 44.82,
+          "probability": 99.68
+        },
+        {
+          "word": " ironic",
+          "start": 44.82,
+          "end": 45.06,
+          "probability": 99.82
+        },
+        {
+          "word": " comment",
+          "start": 45.06,
+          "end": 45.5,
+          "probability": 99.93
+        },
+        {
+          "word": " on",
+          "start": 45.5,
+          "end": 45.68,
+          "probability": 99.79
+        },
+        {
+          "word": " our",
+          "start": 45.68,
+          "end": 45.78,
+          "probability": 99.79
+        },
+        {
+          "word": " expectations",
+          "start": 45.78,
+          "end": 46.2,
+          "probability": 99.84
+        },
+        {
+          "word": " of",
+          "start": 46.2,
+          "end": 46.58,
+          "probability": 99.91
+        },
+        {
+          "word": " him.",
+          "start": 46.58,
+          "end": 46.8,
+          "probability": 99.98
+        }
+      ]
+    },
+    {
+      "seg_id": 15,
+      "seek": 2848,
+      "start": 47.08,
+      "end": 50.16,
+      "text": "A funhouse image of our model of Kevin.",
+      "words": [
+        {
+          "word": " A",
+          "start": 47.08,
+          "end": 47.64,
+          "probability": 99.05
+        },
+        {
+          "word": " funhouse",
+          "start": 47.64,
+          "end": 48.08,
+          "probability": 69.85
+        },
+        {
+          "word": " image",
+          "start": 48.08,
+          "end": 48.6,
+          "probability": 99.86
+        },
+        {
+          "word": " of",
+          "start": 48.6,
+          "end": 49.34,
+          "probability": 99.72
+        },
+        {
+          "word": " our",
+          "start": 49.34,
+          "end": 49.46,
+          "probability": 99.91
+        },
+        {
+          "word": " model",
+          "start": 49.46,
+          "end": 49.78,
+          "probability": 99.75
+        },
+        {
+          "word": " of",
+          "start": 49.78,
+          "end": 49.94,
+          "probability": 99.86
+        },
+        {
+          "word": " Kevin.",
+          "start": 49.94,
+          "end": 50.16,
+          "probability": 99.79
+        }
+      ]
+    },
+    {
+      "seg_id": 16,
+      "seek": 2848,
+      "start": 50.36,
+      "end": 51.58,
+      "text": "You keep think that.",
+      "words": [
+        {
+          "word": " You",
+          "start": 50.36,
+          "end": 50.8,
+          "probability": 98.75
+        },
+        {
+          "word": " keep",
+          "start": 50.8,
+          "end": 51.08,
+          "probability": 98.38
+        },
+        {
+          "word": " think",
+          "start": 51.08,
+          "end": 51.32,
+          "probability": 70.32
+        },
+        {
+          "word": " that.",
+          "start": 51.32,
+          "end": 51.58,
+          "probability": 97.9
+        }
+      ]
+    },
+    {
+      "seg_id": 17,
+      "seek": 2848,
+      "start": 52.1,
+      "end": 54.38,
+      "text": "Me mechanic not speak English,",
+      "words": [
+        {
+          "word": " Me",
+          "start": 52.1,
+          "end": 52.66,
+          "probability": 99.41
+        },
+        {
+          "word": " mechanic",
+          "start": 52.66,
+          "end": 53.1,
+          "probability": 99.02
+        },
+        {
+          "word": " not",
+          "start": 53.1,
+          "end": 53.7,
+          "probability": 97.15
+        },
+        {
+          "word": " speak",
+          "start": 53.7,
+          "end": 53.96,
+          "probability": 99.39
+        },
+        {
+          "word": " English,",
+          "start": 53.96,
+          "end": 54.38,
+          "probability": 99.51
+        }
+      ]
+    },
+    {
+      "seg_id": 18,
+      "seek": 2848,
+      "start": 54.6,
+      "end": 57.88,
+      "text": "but he know what me mean when me say car no go,",
+      "words": [
+        {
+          "word": " but",
+          "start": 54.6,
+          "end": 55.06,
+          "probability": 99.82
+        },
+        {
+          "word": " he",
+          "start": 55.06,
+          "end": 55.22,
+          "probability": 99.97
+        },
+        {
+          "word": " know",
+          "start": 55.22,
+          "end": 55.52,
+          "probability": 99.89
+        },
+        {
+          "word": " what",
+          "start": 55.52,
+          "end": 55.78,
+          "probability": 99.9
+        },
+        {
+          "word": " me",
+          "start": 55.78,
+          "end": 55.94,
+          "probability": 99.66
+        },
+        {
+          "word": " mean",
+          "start": 55.94,
+          "end": 56.26,
+          "probability": 99.95
+        },
+        {
+          "word": " when",
+          "start": 56.26,
+          "end": 56.58,
+          "probability": 99.8
+        },
+        {
+          "word": " me",
+          "start": 56.58,
+          "end": 56.74,
+          "probability": 99.95
+        },
+        {
+          "word": " say",
+          "start": 56.74,
+          "end": 57.0,
+          "probability": 99.9
+        },
+        {
+          "word": " car",
+          "start": 57.0,
+          "end": 57.34,
+          "probability": 99.16
+        },
+        {
+          "word": " no",
+          "start": 57.34,
+          "end": 57.6,
+          "probability": 98.14
+        },
+        {
+          "word": " go,",
+          "start": 57.6,
+          "end": 57.88,
+          "probability": 92.59
+        }
+      ]
+    },
+    {
+      "seg_id": 19,
+      "seek": 2848,
+      "start": 58.06,
+      "end": 59.48,
+      "text": "and we best friend.",
+      "words": [
+        {
+          "word": " and",
+          "start": 58.06,
+          "end": 58.62,
+          "probability": 99.97
+        },
+        {
+          "word": " we",
+          "start": 58.62,
+          "end": 58.78,
+          "probability": 99.72
+        },
+        {
+          "word": " best",
+          "start": 58.78,
+          "end": 59.1,
+          "probability": 99.99
+        },
+        {
+          "word": " friend.",
+          "start": 59.1,
+          "end": 59.48,
+          "probability": 74.69
+        }
+      ]
+    },
+    {
+      "seg_id": 20,
+      "seek": 2848,
+      "start": 59.76,
+      "end": 62.84,
+      "text": "So me think why waste time say lot word",
+      "words": [
+        {
+          "word": " So",
+          "start": 59.76,
+          "end": 60.32,
+          "probability": 99.94
+        },
+        {
+          "word": " me",
+          "start": 60.32,
+          "end": 60.52,
+          "probability": 98.59
+        },
+        {
+          "word": " think",
+          "start": 60.52,
+          "end": 60.82,
+          "probability": 99.99
+        },
+        {
+          "word": " why",
+          "start": 60.82,
+          "end": 61.12,
+          "probability": 55.07
+        },
+        {
+          "word": " waste",
+          "start": 61.12,
+          "end": 61.46,
+          "probability": 99.99
+        },
+        {
+          "word": " time",
+          "start": 61.46,
+          "end": 61.82,
+          "probability": 99.99
+        },
+        {
+          "word": " say",
+          "start": 61.82,
+          "end": 62.26,
+          "probability": 90.34
+        },
+        {
+          "word": " lot",
+          "start": 62.26,
+          "end": 62.6,
+          "probability": 99.81
+        },
+        {
+          "word": " word",
+          "start": 62.6,
+          "end": 62.84,
+          "probability": 99.9
+        }
+      ]
+    },
+    {
+      "seg_id": 21,
+      "seek": 2848,
+      "start": 62.84,
+      "end": 64.22,
+      "text": "when few word do trick.",
+      "words": [
+        {
+          "word": " when",
+          "start": 62.84,
+          "end": 63.14,
+          "probability": 99.96
+        },
+        {
+          "word": " few",
+          "start": 63.14,
+          "end": 63.4,
+          "probability": 99.65
+        },
+        {
+          "word": " word",
+          "start": 63.4,
+          "end": 63.72,
+          "probability": 99.69
+        },
+        {
+          "word": " do",
+          "start": 63.72,
+          "end": 63.9,
+          "probability": 99.96
+        },
+        {
+          "word": " trick.",
+          "start": 63.9,
+          "end": 64.22,
+          "probability": 93.51
+        }
+      ]
+    },
+    {
+      "seg_id": 22,
+      "seek": 2848,
+      "start": 65.42,
+      "end": 68.36,
+      "text": "Kevin, I appreciate what you're trying to do.",
+      "words": [
+        {
+          "word": " Kevin,",
+          "start": 65.42,
+          "end": 65.98,
+          "probability": 99.87
+        },
+        {
+          "word": " I",
+          "start": 66.02,
+          "end": 66.28,
+          "probability": 99.99
+        },
+        {
+          "word": " appreciate",
+          "start": 66.28,
+          "end": 67.26,
+          "probability": 99.95
+        },
+        {
+          "word": " what",
+          "start": 67.26,
+          "end": 67.7,
+          "probability": 99.98
+        },
+        {
+          "word": " you're",
+          "start": 67.7,
+          "end": 67.86,
+          "probability": 99.98
+        },
+        {
+          "word": " trying",
+          "start": 67.86,
+          "end": 68.04,
+          "probability": 99.97
+        },
+        {
+          "word": " to",
+          "start": 68.04,
+          "end": 68.18,
+          "probability": 100.0
+        },
+        {
+          "word": " do.",
+          "start": 68.18,
+          "end": 68.36,
+          "probability": 100.0
+        }
+      ]
+    },
+    {
+      "seg_id": 23,
+      "seek": 2848,
+      "start": 68.6,
+      "end": 69.06,
+      "text": "Thank.",
+      "words": [
+        {
+          "word": " Thank.",
+          "start": 68.6,
+          "end": 69.06,
+          "probability": 74.22
+        }
+      ]
+    },
+    {
+      "seg_id": 24,
+      "seek": 5746,
+      "start": 69.06,
+      "end": 75.7,
+      "text": "here we have a word code the same way we have a dress code and what we're talking",
+      "words": [
+        {
+          "word": " here",
+          "start": 69.06,
+          "end": 70.1,
+          "probability": 3.5
+        },
+        {
+          "word": " we",
+          "start": 70.1,
+          "end": 70.6,
+          "probability": 78.38
+        },
+        {
+          "word": " have",
+          "start": 70.6,
+          "end": 71.22,
+          "probability": 99.85
+        },
+        {
+          "word": " a",
+          "start": 71.22,
+          "end": 71.36,
+          "probability": 99.69
+        },
+        {
+          "word": " word",
+          "start": 71.36,
+          "end": 71.62,
+          "probability": 98.86
+        },
+        {
+          "word": " code",
+          "start": 71.62,
+          "end": 71.92,
+          "probability": 98.01
+        },
+        {
+          "word": " the",
+          "start": 71.92,
+          "end": 72.72,
+          "probability": 55.54
+        },
+        {
+          "word": " same",
+          "start": 72.72,
+          "end": 73.14,
+          "probability": 99.71
+        },
+        {
+          "word": " way",
+          "start": 73.14,
+          "end": 73.32,
+          "probability": 99.7
+        },
+        {
+          "word": " we",
+          "start": 73.32,
+          "end": 73.44,
+          "probability": 99.32
+        },
+        {
+          "word": " have",
+          "start": 73.44,
+          "end": 73.58,
+          "probability": 99.88
+        },
+        {
+          "word": " a",
+          "start": 73.58,
+          "end": 73.64,
+          "probability": 96.79
+        },
+        {
+          "word": " dress",
+          "start": 73.64,
+          "end": 73.78,
+          "probability": 99.81
+        },
+        {
+          "word": " code",
+          "start": 73.78,
+          "end": 74.04,
+          "probability": 99.31
+        },
+        {
+          "word": " and",
+          "start": 74.04,
+          "end": 74.52,
+          "probability": 87.49
+        },
+        {
+          "word": " what",
+          "start": 74.52,
+          "end": 75.18,
+          "probability": 98.09
+        },
+        {
+          "word": " we're",
+          "start": 75.18,
+          "end": 75.42,
+          "probability": 99.12
+        },
+        {
+          "word": " talking",
+          "start": 75.42,
+          "end": 75.7,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 25,
+      "seek": 5746,
+      "start": 75.7,
+      "end": 83.36,
+      "text": "about is basically the speech equivalent to just wearing underpants sometimes",
+      "words": [
+        {
+          "word": " about",
+          "start": 75.7,
+          "end": 75.98,
+          "probability": 99.88
+        },
+        {
+          "word": " is",
+          "start": 75.98,
+          "end": 76.42,
+          "probability": 99.64
+        },
+        {
+          "word": " basically",
+          "start": 76.42,
+          "end": 78.2,
+          "probability": 93.71
+        },
+        {
+          "word": " the",
+          "start": 78.2,
+          "end": 78.64,
+          "probability": 98.7
+        },
+        {
+          "word": " speech",
+          "start": 78.64,
+          "end": 78.92,
+          "probability": 99.64
+        },
+        {
+          "word": " equivalent",
+          "start": 78.92,
+          "end": 79.38,
+          "probability": 99.87
+        },
+        {
+          "word": " to",
+          "start": 79.38,
+          "end": 80.54,
+          "probability": 99.23
+        },
+        {
+          "word": " just",
+          "start": 80.54,
+          "end": 80.74,
+          "probability": 99.51
+        },
+        {
+          "word": " wearing",
+          "start": 80.74,
+          "end": 80.98,
+          "probability": 99.72
+        },
+        {
+          "word": " underpants",
+          "start": 80.98,
+          "end": 81.5,
+          "probability": 99.09
+        },
+        {
+          "word": " sometimes",
+          "start": 81.5,
+          "end": 83.36,
+          "probability": 83.08
+        }
+      ]
+    },
+    {
+      "seg_id": 26,
+      "seek": 5746,
+      "start": 83.36,
+      "end": 93.38,
+      "text": "words you know need use but need need for talk talk but save time more success",
+      "words": [
+        {
+          "word": " words",
+          "start": 83.36,
+          "end": 84.26,
+          "probability": 99.13
+        },
+        {
+          "word": " you",
+          "start": 84.26,
+          "end": 85.64,
+          "probability": 95.54
+        },
+        {
+          "word": " know",
+          "start": 85.64,
+          "end": 85.86,
+          "probability": 43.69
+        },
+        {
+          "word": " need",
+          "start": 85.86,
+          "end": 86.18,
+          "probability": 98.2
+        },
+        {
+          "word": " use",
+          "start": 86.18,
+          "end": 86.62,
+          "probability": 94.71
+        },
+        {
+          "word": " but",
+          "start": 86.62,
+          "end": 88.38,
+          "probability": 92.55
+        },
+        {
+          "word": " need",
+          "start": 88.38,
+          "end": 88.88,
+          "probability": 98.89
+        },
+        {
+          "word": " need",
+          "start": 88.88,
+          "end": 89.16,
+          "probability": 96.74
+        },
+        {
+          "word": " for",
+          "start": 89.16,
+          "end": 89.52,
+          "probability": 98.95
+        },
+        {
+          "word": " talk",
+          "start": 89.52,
+          "end": 90.12,
+          "probability": 87.96
+        },
+        {
+          "word": " talk",
+          "start": 90.12,
+          "end": 90.3,
+          "probability": 83.2
+        },
+        {
+          "word": " but",
+          "start": 90.3,
+          "end": 91.24,
+          "probability": 87.89
+        },
+        {
+          "word": " save",
+          "start": 91.24,
+          "end": 91.64,
+          "probability": 96.8
+        },
+        {
+          "word": " time",
+          "start": 91.64,
+          "end": 92.0,
+          "probability": 99.94
+        },
+        {
+          "word": " more",
+          "start": 92.0,
+          "end": 92.86,
+          "probability": 93.06
+        },
+        {
+          "word": " success",
+          "start": 92.86,
+          "end": 93.38,
+          "probability": 99.84
+        }
+      ]
+    },
+    {
+      "seg_id": 27,
+      "seek": 5746,
+      "start": 93.38,
+      "end": 96.32,
+      "text": "does it save time though because we've been here for about an hour",
+      "words": [
+        {
+          "word": " does",
+          "start": 93.38,
+          "end": 93.98,
+          "probability": 93.06
+        },
+        {
+          "word": " it",
+          "start": 93.98,
+          "end": 94.16,
+          "probability": 99.44
+        },
+        {
+          "word": " save",
+          "start": 94.16,
+          "end": 94.28,
+          "probability": 86.88
+        },
+        {
+          "word": " time",
+          "start": 94.28,
+          "end": 94.54,
+          "probability": 99.82
+        },
+        {
+          "word": " though",
+          "start": 94.54,
+          "end": 94.7,
+          "probability": 97.73
+        },
+        {
+          "word": " because",
+          "start": 94.7,
+          "end": 94.96,
+          "probability": 74.08
+        },
+        {
+          "word": " we've",
+          "start": 94.96,
+          "end": 95.2,
+          "probability": 99.87
+        },
+        {
+          "word": " been",
+          "start": 95.2,
+          "end": 95.32,
+          "probability": 99.99
+        },
+        {
+          "word": " here",
+          "start": 95.32,
+          "end": 95.44,
+          "probability": 99.89
+        },
+        {
+          "word": " for",
+          "start": 95.44,
+          "end": 95.62,
+          "probability": 99.91
+        },
+        {
+          "word": " about",
+          "start": 95.62,
+          "end": 95.8,
+          "probability": 99.93
+        },
+        {
+          "word": " an",
+          "start": 95.8,
+          "end": 96.04,
+          "probability": 99.89
+        },
+        {
+          "word": " hour",
+          "start": 96.04,
+          "end": 96.32,
+          "probability": 99.94
+        }
+      ]
+    },
+    {
+      "seg_id": 28,
+      "seek": 8472,
+      "start": 96.32,
+      "end": 104.74,
+      "text": "no me fault Kevin at most you're saving a microscopic amount of time many small",
+      "words": [
+        {
+          "word": " no",
+          "start": 96.32,
+          "end": 96.82,
+          "probability": 2.03
+        },
+        {
+          "word": " me",
+          "start": 96.82,
+          "end": 97.22,
+          "probability": 90.69
+        },
+        {
+          "word": " fault",
+          "start": 97.22,
+          "end": 97.62,
+          "probability": 97.98
+        },
+        {
+          "word": " Kevin",
+          "start": 97.62,
+          "end": 98.98,
+          "probability": 51.75
+        },
+        {
+          "word": " at",
+          "start": 98.98,
+          "end": 100.06,
+          "probability": 90.59
+        },
+        {
+          "word": " most",
+          "start": 100.06,
+          "end": 100.48,
+          "probability": 99.09
+        },
+        {
+          "word": " you're",
+          "start": 100.48,
+          "end": 100.72,
+          "probability": 99.13
+        },
+        {
+          "word": " saving",
+          "start": 100.72,
+          "end": 101.04,
+          "probability": 99.9
+        },
+        {
+          "word": " a",
+          "start": 101.04,
+          "end": 101.24,
+          "probability": 99.92
+        },
+        {
+          "word": " microscopic",
+          "start": 101.24,
+          "end": 101.66,
+          "probability": 99.39
+        },
+        {
+          "word": " amount",
+          "start": 101.66,
+          "end": 102.22,
+          "probability": 99.94
+        },
+        {
+          "word": " of",
+          "start": 102.22,
+          "end": 102.42,
+          "probability": 99.97
+        },
+        {
+          "word": " time",
+          "start": 102.42,
+          "end": 102.72,
+          "probability": 99.86
+        },
+        {
+          "word": " many",
+          "start": 102.72,
+          "end": 104.4,
+          "probability": 59.6
+        },
+        {
+          "word": " small",
+          "start": 104.4,
+          "end": 104.74,
+          "probability": 99.93
+        }
+      ]
+    },
+    {
+      "seg_id": 29,
+      "seek": 8472,
+      "start": 104.74,
+      "end": 108.92,
+      "text": "time make big time what are you gonna do with all this time",
+      "words": [
+        {
+          "word": " time",
+          "start": 104.74,
+          "end": 105.16,
+          "probability": 97.99
+        },
+        {
+          "word": " make",
+          "start": 105.16,
+          "end": 105.94,
+          "probability": 99.11
+        },
+        {
+          "word": " big",
+          "start": 105.94,
+          "end": 106.24,
+          "probability": 99.32
+        },
+        {
+          "word": " time",
+          "start": 106.24,
+          "end": 106.7,
+          "probability": 99.38
+        },
+        {
+          "word": " what",
+          "start": 106.7,
+          "end": 107.68,
+          "probability": 84.15
+        },
+        {
+          "word": " are",
+          "start": 107.68,
+          "end": 107.84,
+          "probability": 99.71
+        },
+        {
+          "word": " you",
+          "start": 107.84,
+          "end": 107.84,
+          "probability": 99.88
+        },
+        {
+          "word": " gonna",
+          "start": 107.84,
+          "end": 107.96,
+          "probability": 94.46
+        },
+        {
+          "word": " do",
+          "start": 107.96,
+          "end": 108.16,
+          "probability": 99.95
+        },
+        {
+          "word": " with",
+          "start": 108.16,
+          "end": 108.3,
+          "probability": 99.82
+        },
+        {
+          "word": " all",
+          "start": 108.3,
+          "end": 108.44,
+          "probability": 99.98
+        },
+        {
+          "word": " this",
+          "start": 108.44,
+          "end": 108.62,
+          "probability": 99.84
+        },
+        {
+          "word": " time",
+          "start": 108.62,
+          "end": 108.92,
+          "probability": 99.95
+        }
+      ]
+    },
+    {
+      "seg_id": 30,
+      "seek": 8472,
+      "start": 108.92,
+      "end": 114.02,
+      "text": "SeaWorld Kevin you can't possibly save enough time to see the world Kevin are",
+      "words": [
+        {
+          "word": " SeaWorld",
+          "start": 108.92,
+          "end": 110.04,
+          "probability": 69.79
+        },
+        {
+          "word": " Kevin",
+          "start": 110.04,
+          "end": 110.94,
+          "probability": 90.87
+        },
+        {
+          "word": " you",
+          "start": 110.94,
+          "end": 111.26,
+          "probability": 99.31
+        },
+        {
+          "word": " can't",
+          "start": 111.26,
+          "end": 111.5,
+          "probability": 99.96
+        },
+        {
+          "word": " possibly",
+          "start": 111.5,
+          "end": 111.8,
+          "probability": 99.94
+        },
+        {
+          "word": " save",
+          "start": 111.8,
+          "end": 112.12,
+          "probability": 99.75
+        },
+        {
+          "word": " enough",
+          "start": 112.12,
+          "end": 112.34,
+          "probability": 99.91
+        },
+        {
+          "word": " time",
+          "start": 112.34,
+          "end": 112.62,
+          "probability": 99.95
+        },
+        {
+          "word": " to",
+          "start": 112.62,
+          "end": 112.78,
+          "probability": 99.94
+        },
+        {
+          "word": " see",
+          "start": 112.78,
+          "end": 112.92,
+          "probability": 99.58
+        },
+        {
+          "word": " the",
+          "start": 112.92,
+          "end": 113.06,
+          "probability": 99.95
+        },
+        {
+          "word": " world",
+          "start": 113.06,
+          "end": 113.34,
+          "probability": 99.64
+        },
+        {
+          "word": " Kevin",
+          "start": 113.34,
+          "end": 113.7,
+          "probability": 69.11
+        },
+        {
+          "word": " are",
+          "start": 113.7,
+          "end": 114.02,
+          "probability": 99.45
+        }
+      ]
+    },
+    {
+      "seg_id": 31,
+      "seek": 8472,
+      "start": 114.02,
+      "end": 123.02,
+      "text": "you saying see the world or SeaWorld SeaWorld oceans fish jump China no see",
+      "words": [
+        {
+          "word": " you",
+          "start": 114.02,
+          "end": 114.14,
+          "probability": 99.97
+        },
+        {
+          "word": " saying",
+          "start": 114.14,
+          "end": 114.36,
+          "probability": 99.61
+        },
+        {
+          "word": " see",
+          "start": 114.36,
+          "end": 114.6,
+          "probability": 92.79
+        },
+        {
+          "word": " the",
+          "start": 114.6,
+          "end": 114.86,
+          "probability": 99.67
+        },
+        {
+          "word": " world",
+          "start": 114.86,
+          "end": 115.24,
+          "probability": 99.86
+        },
+        {
+          "word": " or",
+          "start": 115.24,
+          "end": 115.98,
+          "probability": 99.31
+        },
+        {
+          "word": " SeaWorld",
+          "start": 115.98,
+          "end": 116.58,
+          "probability": 94.24
+        },
+        {
+          "word": " SeaWorld",
+          "start": 116.58,
+          "end": 117.74,
+          "probability": 95.36
+        },
+        {
+          "word": " oceans",
+          "start": 117.74,
+          "end": 118.84,
+          "probability": 94.32
+        },
+        {
+          "word": " fish",
+          "start": 118.84,
+          "end": 119.76,
+          "probability": 98.94
+        },
+        {
+          "word": " jump",
+          "start": 119.76,
+          "end": 120.78,
+          "probability": 98.29
+        },
+        {
+          "word": " China",
+          "start": 120.78,
+          "end": 121.66,
+          "probability": 59.18
+        },
+        {
+          "word": " no",
+          "start": 121.66,
+          "end": 122.58,
+          "probability": 88.62
+        },
+        {
+          "word": " see",
+          "start": 122.58,
+          "end": 123.02,
+          "probability": 96.05
+        }
+      ]
+    },
+    {
+      "seg_id": 32,
+      "seek": 11142,
+      "start": 123.02,
+      "end": 125.56,
+      "text": "See, right there, that's the problem with your method",
+      "words": [
+        {
+          "word": " See,",
+          "start": 123.02,
+          "end": 123.2,
+          "probability": 54.78
+        },
+        {
+          "word": " right",
+          "start": 123.22,
+          "end": 123.68,
+          "probability": 99.81
+        },
+        {
+          "word": " there,",
+          "start": 123.68,
+          "end": 123.96,
+          "probability": 99.92
+        },
+        {
+          "word": " that's",
+          "start": 124.12,
+          "end": 124.78,
+          "probability": 99.38
+        },
+        {
+          "word": " the",
+          "start": 124.78,
+          "end": 124.86,
+          "probability": 99.52
+        },
+        {
+          "word": " problem",
+          "start": 124.86,
+          "end": 125.12,
+          "probability": 99.91
+        },
+        {
+          "word": " with",
+          "start": 125.12,
+          "end": 125.26,
+          "probability": 99.14
+        },
+        {
+          "word": " your",
+          "start": 125.26,
+          "end": 125.32,
+          "probability": 99.4
+        },
+        {
+          "word": " method",
+          "start": 125.32,
+          "end": 125.56,
+          "probability": 99.67
+        }
+      ]
+    },
+    {
+      "seg_id": 33,
+      "seek": 11142,
+      "start": 125.56,
+      "end": 127.2,
+      "text": "because I still don't know if you're saying see world",
+      "words": [
+        {
+          "word": " because",
+          "start": 125.56,
+          "end": 125.72,
+          "probability": 14.94
+        },
+        {
+          "word": " I",
+          "start": 125.72,
+          "end": 125.88,
+          "probability": 99.09
+        },
+        {
+          "word": " still",
+          "start": 125.88,
+          "end": 126.08,
+          "probability": 98.74
+        },
+        {
+          "word": " don't",
+          "start": 126.08,
+          "end": 126.28,
+          "probability": 99.73
+        },
+        {
+          "word": " know",
+          "start": 126.28,
+          "end": 126.38,
+          "probability": 99.56
+        },
+        {
+          "word": " if",
+          "start": 126.38,
+          "end": 126.52,
+          "probability": 97.58
+        },
+        {
+          "word": " you're",
+          "start": 126.52,
+          "end": 126.6,
+          "probability": 97.66
+        },
+        {
+          "word": " saying",
+          "start": 126.6,
+          "end": 126.76,
+          "probability": 99.64
+        },
+        {
+          "word": " see",
+          "start": 126.76,
+          "end": 126.96,
+          "probability": 16.31
+        },
+        {
+          "word": " world",
+          "start": 126.96,
+          "end": 127.2,
+          "probability": 91.37
+        }
+      ]
+    },
+    {
+      "seg_id": 34,
+      "seek": 11142,
+      "start": 127.2,
+      "end": 130.3,
+      "text": "or see the world and it's taken a lot of time to explain it.",
+      "words": [
+        {
+          "word": " or",
+          "start": 127.2,
+          "end": 127.46,
+          "probability": 96.0
+        },
+        {
+          "word": " see",
+          "start": 127.46,
+          "end": 127.7,
+          "probability": 96.69
+        },
+        {
+          "word": " the",
+          "start": 127.7,
+          "end": 127.92,
+          "probability": 94.15
+        },
+        {
+          "word": " world",
+          "start": 127.92,
+          "end": 128.18,
+          "probability": 99.63
+        },
+        {
+          "word": " and",
+          "start": 128.18,
+          "end": 128.94,
+          "probability": 49.04
+        },
+        {
+          "word": " it's",
+          "start": 128.94,
+          "end": 129.16,
+          "probability": 98.27
+        },
+        {
+          "word": " taken",
+          "start": 129.16,
+          "end": 129.26,
+          "probability": 70.58
+        },
+        {
+          "word": " a",
+          "start": 129.26,
+          "end": 129.42,
+          "probability": 99.57
+        },
+        {
+          "word": " lot",
+          "start": 129.42,
+          "end": 129.5,
+          "probability": 99.06
+        },
+        {
+          "word": " of",
+          "start": 129.5,
+          "end": 129.56,
+          "probability": 99.72
+        },
+        {
+          "word": " time",
+          "start": 129.56,
+          "end": 129.76,
+          "probability": 99.8
+        },
+        {
+          "word": " to",
+          "start": 129.76,
+          "end": 129.86,
+          "probability": 99.91
+        },
+        {
+          "word": " explain",
+          "start": 129.86,
+          "end": 130.08,
+          "probability": 99.94
+        },
+        {
+          "word": " it.",
+          "start": 130.08,
+          "end": 130.3,
+          "probability": 99.19
+        }
+      ]
+    },
+    {
+      "seg_id": 35,
+      "seek": 11142,
+      "start": 131.9,
+      "end": 134.02,
+      "text": "Fine, fine, I'll talk normally.",
+      "words": [
+        {
+          "word": " Fine,",
+          "start": 131.9,
+          "end": 132.36,
+          "probability": 55.08
+        },
+        {
+          "word": " fine,",
+          "start": 132.36,
+          "end": 132.82,
+          "probability": 98.39
+        },
+        {
+          "word": " I'll",
+          "start": 132.92,
+          "end": 133.24,
+          "probability": 99.81
+        },
+        {
+          "word": " talk",
+          "start": 133.24,
+          "end": 133.54,
+          "probability": 99.93
+        },
+        {
+          "word": " normally.",
+          "start": 133.54,
+          "end": 134.02,
+          "probability": 99.58
+        }
+      ]
+    },
+    {
+      "seg_id": 36,
+      "seek": 11142,
+      "start": 134.96,
+      "end": 140.93,
+      "text": "When me president, they see, they see.",
+      "words": [
+        {
+          "word": " When",
+          "start": 134.96,
+          "end": 135.42,
+          "probability": 97.57
+        },
+        {
+          "word": " me",
+          "start": 135.42,
+          "end": 135.76,
+          "probability": 84.4
+        },
+        {
+          "word": " president,",
+          "start": 135.76,
+          "end": 136.54,
+          "probability": 80.26
+        },
+        {
+          "word": " they",
+          "start": 136.86,
+          "end": 137.74,
+          "probability": 93.68
+        },
+        {
+          "word": " see,",
+          "start": 137.74,
+          "end": 138.14,
+          "probability": 99.71
+        },
+        {
+          "word": " they",
+          "start": 138.4,
+          "end": 139.26,
+          "probability": 99.67
+        },
+        {
+          "word": " see.",
+          "start": 140.51,
+          "end": 140.93,
+          "probability": 99.88
+        }
+      ]
+    }
+  ]
+}
