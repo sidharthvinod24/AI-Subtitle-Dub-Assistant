@@ -206,13 +206,14 @@ STRICT RULES:
     # Transcription
     # -------------------------------------------------------------------------
 
-    def transcribe_audio(self) -> tuple[dict, str]:
+    def transcribe_audio(self, target_file: str = None) -> tuple[dict, str]:
         model = self.get_model()
-        prompt_template = self.load_prompt_template(
-            self.transcription_prompt_path)
-        audio_files = [f for f in os.listdir('AUDIO') if f.endswith(".wav")]
-        print(
-            f"Found {len(audio_files)} audio file(s). Starting transcription...")
+        prompt_template = self.load_prompt_template(self.transcription_prompt_path)
+        
+        all_files = [f for f in os.listdir('AUDIO') if f.endswith(".wav")]
+        audio_files = [target_file] if target_file else all_files
+        
+        print(f"Found {len(audio_files)} audio file(s). Starting transcription...")
 
         results = {}
         base_name = None
@@ -363,10 +364,10 @@ STRICT RULES:
                                    force_style=styles[style]),
                 audio.audio,
                 output_path,
-                vcodec='h264_nvenc',
+                vcodec='libx264',       # was h264_nvenc
                 acodec='aac',
                 audio_bitrate='192k',
-                preset='p1',
+                preset='fast',          # was p1
                 crf='23'
             )
             .overwrite_output()
