@@ -17,10 +17,7 @@ GPU install for llama-cpp-python (Windows):
 For the subtitle burning, There is the option between hard subtitles (burned into the video) or soft subtitles (embedded seperately)
 The important caveat is that hard subtitles takes time since it needs to re-encode the video, thus we recommend using soft subtitles for 
 longer videos and use hard subtitles for shorter videos or when you want to share the video on platforms that don't support soft subtitles.
-
-
 """
-
 import os
 import re
 import sys
@@ -259,7 +256,7 @@ class BaseSubtitleProcessor(ABC):
         srt_path: str,
         output_path: str,
         style: Literal['youtube', 'netflix',
-                       'aesthetic', 'anime'] = 'aesthetic'
+                       'aesthetic', 'anime'] = 'youtube'
     ):
         styles = {
             'youtube':   'Fontname=Roboto,OutlineColour=&H40000000,BorderStyle=3',
@@ -307,7 +304,7 @@ class BaseSubtitleProcessor(ABC):
                     ffmpeg.input(audio_path).audio,
                     ffmpeg.input(srt_path),
                     output_path,
-                    **{'c:v': 'copy', 'c:a': 'copy', 'c:s': 'mov_text'}
+                    **{'c:v': 'copy', 'c:a': 'aac', 'b:a': '192k', 'c:s': 'mov_text'}
                 ).overwrite_output().run()
             )
 
@@ -671,7 +668,7 @@ class GroqSubtitleProcessor(BaseSubtitleProcessor):
 
 def main():
     GROQ_API_KEY = os.getenv('GROQ_API_KEY')
-    USE_LOCAL = True  # Set to False to use Groq
+    USE_LOCAL = False  # Set to False to use Groq
 
     video_opts = {
         'format': 'bestvideo+bestaudio/best',
@@ -695,10 +692,10 @@ def main():
             video_opts=video_opts,
             groq_api_key=GROQ_API_KEY,
             mode="youtube",
-            desired_language="english",
+            desired_language="korean",
             transcription_prompt_path="transcription_prompt.md",
-            url="https://www.youtube.com/watch?v=_K-L9uhsBLM",
-            subtitle_encoding="hard"
+            url="https://www.youtube.com/watch?v=9t5m33ccUYA",
+            subtitle_encoding="soft"
         )
 
     srt_results, base_name = processor.transcribe_audio()

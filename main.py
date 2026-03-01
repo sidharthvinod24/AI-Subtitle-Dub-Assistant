@@ -1,29 +1,39 @@
+"""
+Entry point for the FastAPI backend.
+
+Subtitle processors (subtitle.py):
+  - LocalSubtitleProcessor  : Faster Whisper + Qwen3-4B via llama-cpp  — fully offline
+  - GroqSubtitleProcessor   : Groq Whisper API + llama-3.1-8b-instant  — cloud
+
+RAG processors (ragmodel.py):
+  - LocalRAGProcessor  : Qwen3-Embedding-0.6B + Qwen3-4B via llama-cpp — fully offline
+  - CloudRAGProcessor  : Gemini Embedding API + Groq llama-3.1-8b-instant — cloud
+
+Toggle use_local per request to switch between local and cloud for both pipelines.
+  Local  — slower, private, requires a beefy GPU.
+  Cloud  — faster, less private, works on any machine.
+"""
+
 import traceback
-from groq import Groq
-from ragmodel import load_segments, build_index, ask
-from main import Setup
-from dotenv import load_dotenv
-from pydantic import BaseModel
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, StreamingResponse
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 import sys
 import os
 import json
-import asyncio
 import glob
 import threading
 from pathlib import Path
 from typing import Optional
 
-sys.stdout.reconfigure(encoding='utf-8')
+from dotenv import load_dotenv
+from pydantic import BaseModel
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
 
+from subtitle import LocalSubtitleProcessor, GroqSubtitleProcessor
+from ragmodel import LocalRAGProcessor, CloudRAGProcessor, BaseRAGProcessor
 
 load_dotenv()
-
-# ── Import your existing modules ──────────────────────────────────────────────
-# ragmodel.py functions (copy them or import directly)
+sys.stdout.reconfigure(encoding='utf-8')
 
 try:
     import uvicorn
@@ -31,43 +41,44 @@ except Exception as e:
     traceback.print_exc()
     input("Press Enter to exit...")
 
+# ── App ───────────────────────────────────────────────────────────────────────
 app = FastAPI(title="AI Subtitle & RAG API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173",
-                   "http://localhost:3000"],  # React dev servers
+    allow_origins=["http://localhost:5173", "http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# ── Global state (simple in-memory, good enough for single-user local app) ────
+#  Global state
 state = {
-    "status": "idle",          # idle | downloading | transcribing | burning | done | error
+    "status": "idle",       # idle | downloading | transcribing | burning | done | error
     "message": "",
     "base_name": None,
-    "rag_index": None,
-    "rag_chunks": None,
+    "rag_processor": None,  # LocalRAGProcessor or CloudRAGProcessor instance
+    "use_local": False,     # remembered so /restore uses the same processor type
 }
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-groq_client = Groq(api_key=GROQ_API_KEY)
 
 video_opts = {
-    'format': 'bestvideo+bestaudio/best',
-    'outtmpl': 'VIDEOS/%(title)s.%(ext)s',
-    'restrictfilenames': True,
-    'merge_output_format': 'mp4'
+    "format": "bestvideo+bestaudio/best",
+    "outtmpl": "VIDEOS/%(title)s.%(ext)s",
+    "restrictfilenames": True,
+    "merge_output_format": "mp4",
 }
 
 
-# ── Pydantic models ───────────────────────────────────────────────────────────
+# Pydantic models
 
 class YouTubeRequest(BaseModel):
     url: str
     style: str = "aesthetic"
     desired_language: str = "en"
+    subtitle_encoding: str = "soft"
+    use_local: bool = False
 
 
 class QuestionRequest(BaseModel):
@@ -80,41 +91,66 @@ class StatusResponse(BaseModel):
     base_name: Optional[str] = None
 
 
-# ── Background processing ─────────────────────────────────────────────────────
+# Pipeline
 
-def run_pipeline(url: str, mode: str, style: str, desired_language: str):
-    """Runs the full pipeline in a background thread."""
+def run_pipeline(
+    url: str,
+    mode: str,
+    style: str,
+    desired_language: str,
+    subtitle_encoding: str = "soft",
+    use_local: bool = False,
+):
+    """Runs the full subtitle + RAG pipeline in a background thread."""
     try:
         state.update({
             "status": "downloading",
             "message": "Downloading video...",
             "base_name": None,
-            "rag_index": None,
-            "rag_chunks": None
+            "rag_processor": None,
+            "use_local": use_local,
         })
 
-        setup = Setup(
-            model_size="large-v3",
-            video_opts=video_opts,
-            mode=mode,
-            url=url,
-            groq_api_key=GROQ_API_KEY,
-            desired_language=desired_language,
-            transcription_prompt_path="transcription_prompt.md"
-        )
+        # Subtitle processor
+        if use_local:
+            processor = LocalSubtitleProcessor(
+                transcription_model_size="large-v3",
+                video_opts=video_opts,
+                mode=mode,
+                url=url,
+                desired_language=desired_language,
+                transcription_prompt_path="transcription_prompt.md",
+                subtitle_encoding=subtitle_encoding,
+            )
+        else:
+            if not GROQ_API_KEY:
+                raise EnvironmentError(
+                    "GROQ_API_KEY is not set in your .env file.")
+            processor = GroqSubtitleProcessor(
+                video_opts=video_opts,
+                groq_api_key=GROQ_API_KEY,
+                mode=mode,
+                url=url,
+                desired_language=desired_language,
+                transcription_prompt_path="transcription_prompt.md",
+                subtitle_encoding=subtitle_encoding,
+            )
 
+        #  Transcribe
         state["status"] = "transcribing"
         state["message"] = "Transcribing audio... this may take a few minutes."
 
         wav_files = glob.glob("AUDIO/*.wav")
-        # most recently created
-        latest_wav = max(wav_files, key=os.path.getmtime)
-        target_file = os.path.basename(latest_wav)
+        if not wav_files:
+            raise FileNotFoundError(
+                "No WAV files found in AUDIO/ after download.")
+        target_file = os.path.basename(max(wav_files, key=os.path.getmtime))
 
-        srt_results, base_name = setup.transcribe_audio(
+        srt_results, base_name = processor.transcribe_audio(
             target_file=target_file)
         state["base_name"] = base_name
 
+        #  Burn subtitles
         state["status"] = "burning"
         state["message"] = "Burning subtitles into video..."
 
@@ -124,22 +160,23 @@ def run_pipeline(url: str, mode: str, style: str, desired_language: str):
             output_path = f"VIDEOS/{base_name}_subtitled.mp4"
 
             if os.path.exists(video_path) and os.path.exists(srt_path):
-                setup.add_subtitles_to_video(
+                processor.add_subtitles_to_video(
                     video_path=video_path,
                     audio_path=audio_path,
                     srt_path=srt_path,
                     output_path=output_path,
-                    style=style
+                    style=style,
                 )
 
-        # Build RAG index
+        #  RAG index
         state["message"] = "Building RAG index..."
         json_path = f"TRANSCRIPTION/{base_name}.json"
+
         if os.path.exists(json_path):
-            chunks = load_segments(json_path, chunk_size=5)
-            index, _ = build_index(chunks)
-            state["rag_index"] = index
-            state["rag_chunks"] = chunks
+            rag = LocalRAGProcessor(json_path=json_path) if use_local \
+                else CloudRAGProcessor(json_path=json_path)
+            rag.build()
+            state["rag_processor"] = rag
 
         state["status"] = "done"
         state["message"] = "Processing complete!"
@@ -147,17 +184,16 @@ def run_pipeline(url: str, mode: str, style: str, desired_language: str):
     except Exception as e:
         state["status"] = "error"
         state["message"] = str(e)
-        print(f"Pipeline error: {e}")
+        traceback.print_exc()
 
 
-# ── Routes ────────────────────────────────────────────────────────────────────
-
+#  Routes
 @app.get("/status", response_model=StatusResponse)
 def get_status():
     return StatusResponse(
         status=state["status"],
         message=state["message"],
-        base_name=state["base_name"]
+        base_name=state["base_name"],
     )
 
 
@@ -167,16 +203,15 @@ def process_youtube(req: YouTubeRequest):
         raise HTTPException(
             status_code=409, detail="Already processing a video.")
 
-    # Reset state
-    state.update({"status": "idle", "message": "", "base_name": None,
-                  "rag_index": None, "rag_chunks": None})
+    state.update({"status": "idle", "message": "",
+                 "base_name": None, "rag_processor": None})
 
-    thread = threading.Thread(
+    threading.Thread(
         target=run_pipeline,
-        args=(req.url, "youtube", req.style, req.desired_language),
-        daemon=True
-    )
-    thread.start()
+        args=(req.url, "youtube", req.style, req.desired_language,
+              req.subtitle_encoding, req.use_local),
+        daemon=True,
+    ).start()
     return {"message": "Processing started."}
 
 
@@ -184,27 +219,27 @@ def process_youtube(req: YouTubeRequest):
 async def process_local(
     file: UploadFile = File(...),
     style: str = Form("aesthetic"),
-    desired_language: str = Form("en")
+    desired_language: str = Form("en"),
+    subtitle_encoding: str = Form("soft"),
+    use_local: bool = Form(False),
 ):
     if state["status"] in ("downloading", "transcribing", "burning"):
         raise HTTPException(
             status_code=409, detail="Already processing a video.")
 
-    # Save uploaded file temporarily
     upload_path = f"VIDEOS/{file.filename}"
     with open(upload_path, "wb") as f:
-        content = await file.read()
-        f.write(content)
+        f.write(await file.read())
 
-    state.update({"status": "idle", "message": "", "base_name": None,
-                  "rag_index": None, "rag_chunks": None})
+    state.update({"status": "idle", "message": "",
+                 "base_name": None, "rag_processor": None})
 
-    thread = threading.Thread(
+    threading.Thread(
         target=run_pipeline,
-        args=(upload_path, "local", style, desired_language),
-        daemon=True
-    )
-    thread.start()
+        args=(upload_path, "local", style, desired_language,
+              subtitle_encoding, use_local),
+        daemon=True,
+    ).start()
     return {"message": "Processing started."}
 
 
@@ -216,7 +251,6 @@ def download_video():
 
     path = f"VIDEOS/{base_name}_subtitled.mp4"
     if not os.path.exists(path):
-        # Fall back to original if subtitled doesn't exist
         path = f"VIDEOS/{base_name}.mp4"
     if not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Video file not found.")
@@ -230,8 +264,7 @@ def download_srt():
     if not base_name:
         raise HTTPException(status_code=404, detail="No video processed yet.")
 
-    # Prefer translated SRT, fall back to original
-    for suffix in ("_translated.srt", ".srt"):
+    for suffix in ("_translated.srt"):
         path = f"TRANSCRIPTION/{base_name}{suffix}"
         if os.path.exists(path):
             return FileResponse(path, media_type="text/plain", filename=f"{base_name}.srt")
@@ -241,13 +274,11 @@ def download_srt():
 
 @app.post("/ask")
 def ask_question(req: QuestionRequest):
-    if state["rag_index"] is None or state["rag_chunks"] is None:
+    rag: BaseRAGProcessor = state.get("rag_processor")
+    if rag is None or rag.index is None:
         raise HTTPException(
             status_code=400, detail="RAG index not ready. Process a video first.")
-
-    answer = ask(req.question, state["rag_index"],
-                 state["rag_chunks"], groq_client)
-    return {"answer": answer}
+    return {"answer": rag.ask(req.question)}
 
 
 @app.get("/transcript")
@@ -262,35 +293,32 @@ def get_transcript():
             status_code=404, detail="Transcript file not found.")
 
     with open(path) as f:
-        data = json.load(f)
-    return data
+        return json.load(f)
 
 
 @app.get("/restore")
 def restore_state():
-    """Called on page load to check if a processed video already exists."""
-    transcription_folder = Path("TRANSCRIPTION")
-    json_files = list(transcription_folder.glob("*.json"))
-
+    """Called on page load — rebuilds RAG from the most recent transcript if one exists."""
+    json_files = list(Path("TRANSCRIPTION").glob("*.json"))
     if not json_files:
         return {"restored": False}
 
-    # Pick the most recently modified JSON
     latest = max(json_files, key=lambda f: f.stat().st_mtime)
     base_name = latest.stem
+    use_local = state.get("use_local", False)
 
-    # Rebuild RAG index
-    chunks = load_segments(str(latest), chunk_size=5)
-    index, _ = build_index(chunks)
-    state["rag_index"] = index
-    state["rag_chunks"] = chunks
-    state["base_name"] = base_name
-    state["status"] = "done"
-    state["message"] = "Processing complete!"
+    rag = LocalRAGProcessor(json_path=str(latest)) if use_local \
+        else CloudRAGProcessor(json_path=str(latest))
+    rag.build()
 
+    state.update({
+        "rag_processor": rag,
+        "base_name": base_name,
+        "status": "done",
+        "message": "Processing complete!",
+    })
     return {"restored": True, "base_name": base_name}
 
 
 if __name__ == "__main__":
-    import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000, reload=False)
