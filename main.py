@@ -31,6 +31,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from subtitle import LocalSubtitleProcessor, GroqSubtitleProcessor
 from ragmodel import LocalRAGProcessor, CloudRAGProcessor, BaseRAGProcessor
+from dub_pipeline import (
+    translate_segments, build_dubbed_track, merge_final, get_duration,
+    create_test_video, extract_audio
+)
 
 load_dotenv()
 sys.stdout.reconfigure(encoding='utf-8')
@@ -63,6 +67,13 @@ state = {
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
+# Dub state (separate from subtitle pipeline state)
+dub_state = {
+    "status": "idle",   # idle | dubbing | done | error
+    "message": "",
+    "output": None,     # path to final.mp4
+}
+
 video_opts = {
     "format": "bestvideo+bestaudio/best",
     "outtmpl": "VIDEOS/%(title)s.%(ext)s",
@@ -83,6 +94,11 @@ class YouTubeRequest(BaseModel):
 
 class QuestionRequest(BaseModel):
     question: str
+
+
+class DubRequest(BaseModel):
+    target_language: str = "Chinese"
+    voice: str = "zh-CN-XiaoxiaoNeural"
 
 
 class StatusResponse(BaseModel):
@@ -318,6 +334,73 @@ def restore_state():
         "message": "Processing complete!",
     })
     return {"restored": True, "base_name": base_name}
+
+
+# ── Dubbing pipeline ──────────────────────────────────────────────────────────
+
+def _run_dub(video_path: str, segments: list, target_language: str, voice: str):
+    import asyncio
+    try:
+        dub_state.update({"status": "dubbing", "message": "Translating segments...", "output": None})
+        translated = translate_segments(segments, target_language)
+
+        dub_state["message"] = "Generating TTS and building dubbed audio..."
+        video_duration = get_duration(video_path)
+        dubbed_wav = "dubbed_audio.wav"
+        asyncio.run(build_dubbed_track(translated, video_duration, voice, dubbed_wav))
+
+        dub_state["message"] = "Merging final video..."
+        out_path = "final.mp4"
+        merge_final(video_path, dubbed_wav, out_path)
+
+        if os.path.exists(dubbed_wav):
+            os.remove(dubbed_wav)
+
+        dub_state.update({"status": "done", "message": "Dubbing complete!", "output": out_path})
+    except Exception as e:
+        dub_state.update({"status": "error", "message": str(e), "output": None})
+        traceback.print_exc()
+
+
+@app.post("/dub")
+def dub_video(req: DubRequest):
+    if dub_state["status"] == "dubbing":
+        raise HTTPException(status_code=409, detail="Dubbing already in progress.")
+
+    # Resolve source video and segments
+    base_name = state.get("base_name")
+    if base_name:
+        video_path = f"VIDEOS/{base_name}.mp4"
+        json_path = f"TRANSCRIPTION/{base_name}.json"
+        if not os.path.exists(video_path):
+            raise HTTPException(status_code=404, detail="Source video not found.")
+        with open(json_path) as f:
+            data = json.load(f)
+        segments = [{"start": s["start"], "end": s["end"], "text": s["text"]}
+                    for s in data.get("segments", [])]
+    else:
+        raise HTTPException(status_code=400, detail="Process a video first to get a transcript.")
+
+    dub_state.update({"status": "dubbing", "message": "Starting...", "output": None})
+    threading.Thread(
+        target=_run_dub,
+        args=(video_path, segments, req.target_language, req.voice),
+        daemon=True,
+    ).start()
+    return {"message": "Dubbing started."}
+
+
+@app.get("/dub/status")
+def get_dub_status():
+    return dub_state
+
+
+@app.get("/download/dubbed")
+def download_dubbed():
+    out = dub_state.get("output")
+    if not out or not os.path.exists(out):
+        raise HTTPException(status_code=404, detail="Dubbed video not ready.")
+    return FileResponse(out, media_type="video/mp4", filename="final.mp4")
 
 
 if __name__ == "__main__":

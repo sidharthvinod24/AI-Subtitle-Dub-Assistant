@@ -16,6 +16,17 @@ const LANGUAGES = [
   { code: "ar", label: "Arabic" },
 ];
 
+const DUB_LANGUAGES = [
+  { label: "Chinese",  voice: "zh-CN-XiaoxiaoNeural" },
+  { label: "Spanish",  voice: "es-ES-AlvaroNeural" },
+  { label: "French",   voice: "fr-FR-DeniseNeural" },
+  { label: "German",   voice: "de-DE-KatjaNeural" },
+  { label: "Japanese", voice: "ja-JP-NanamiNeural" },
+  { label: "Korean",   voice: "ko-KR-SunHiNeural" },
+  { label: "Arabic",   voice: "ar-EG-SalmaNeural" },
+  { label: "English",  voice: "en-US-JennyNeural" },
+];
+
 // ── Hooks ─────────────────────────────────────────────────────────────────────
 
 function useStatus(active) {
@@ -137,6 +148,9 @@ export default function App() {
   const [asking, setAsking] = useState(false);
   const [transcript, setTranscript] = useState(null);
   const [showTranscript, setShowTranscript] = useState(false);
+  const [dubLang, setDubLang] = useState(DUB_LANGUAGES[0]);
+  const [dubStatus, setDubStatus] = useState({ status: "idle", message: "" });
+  const dubPollRef = useRef(null);
   const chatEndRef = useRef(null);
 
   async function fetchTranscript() {
@@ -230,10 +244,31 @@ export default function App() {
     setAsking(false);
   }
 
+  async function handleDub() {
+    setDubStatus({ status: "dubbing", message: "Starting..." });
+    await fetch(`${API}/dub`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ target_language: dubLang.label, voice: dubLang.voice }),
+    });
+    dubPollRef.current = setInterval(async () => {
+      try {
+        const res = await fetch(`${API}/dub/status`);
+        const data = await res.json();
+        setDubStatus(data);
+        if (data.status === "done" || data.status === "error") {
+          clearInterval(dubPollRef.current);
+        }
+      } catch { /* ignore */ }
+    }, 1500);
+  }
+
   const isDone = statusData.status === "done";
   const isProcessing = ["downloading", "transcribing", "burning"].includes(
     statusData.status,
   );
+  const isDubbing = dubStatus.status === "dubbing";
+  const isDubDone = dubStatus.status === "done";
   const canSend = isDone && !asking && question.trim();
 
   return (
@@ -414,6 +449,52 @@ export default function App() {
                   <span>↓</span> SRT File
                 </div>
               </a>
+            </div>
+          )}
+
+          {/* Dub Section */}
+          {isDone && (
+            <div className="dub-section">
+              <Label>Dub Video</Label>
+              <select
+                className="select"
+                value={dubLang.voice}
+                onChange={(e) =>
+                  setDubLang(DUB_LANGUAGES.find((l) => l.voice === e.target.value))
+                }
+                disabled={isDubbing}
+              >
+                {DUB_LANGUAGES.map((l) => (
+                  <option key={l.voice} value={l.voice}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                className="btn-primary"
+                onClick={handleDub}
+                disabled={isDubbing}
+                style={{ marginTop: "8px" }}
+              >
+                {isDubbing ? "◎ Dubbing..." : "▶ Dub Video"}
+              </button>
+              {(isDubbing || dubStatus.message) && (
+                <div className="status-card" style={{ marginTop: "8px" }}>
+                  <p className="status-card__message">{dubStatus.message}</p>
+                  {isDubbing && (
+                    <div className="status-card__bar">
+                      <div className="status-card__bar-fill" />
+                    </div>
+                  )}
+                </div>
+              )}
+              {isDubDone && (
+                <a href={`${API}/download/dubbed`} download style={{ textDecoration: "none" }}>
+                  <div className="dl-btn dl-btn--video" style={{ marginTop: "8px" }}>
+                    <span>↓</span> Dubbed Video (final.mp4)
+                  </div>
+                </a>
+              )}
             </div>
           )}
 

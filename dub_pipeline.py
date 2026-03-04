@@ -25,6 +25,9 @@ import argparse
 from pathlib import Path
 
 from imageio_ffmpeg import get_ffmpeg_exe
+from dotenv import load_dotenv
+
+load_dotenv()
 
 FFMPEG = get_ffmpeg_exe()
 
@@ -209,18 +212,18 @@ def translate_segments(segments: list[dict], target_language: str) -> list[dict]
             print(f"Groq translation failed: {e}. Falling back to demo translation.")
 
     # Demo: wrap text in brackets to show translation happened
-    print(f"No GROQ_API_KEY set. Using demo mode (Spanish placeholders).")
+    print(f"No GROQ_API_KEY set. Using demo mode (Chinese placeholders).")
     demo_map = {
         "Hello, welcome to this demonstration of the automated dubbing pipeline.":
-            "Hola, bienvenido a esta demostración del sistema de doblaje automatizado.",
+            "你好，欢迎来到自动配音管道的演示。",
         "This system transcribes speech, translates the text, and regenerates audio.":
-            "Este sistema transcribe el habla, traduce el texto y regenera el audio.",
+            "该系统转录语音，翻译文本，并重新生成音频。",
         "The result is a dubbed video where the speech duration matches the original.":
-            "El resultado es un video doblado donde la duración del habla coincide con el original.",
+            "结果是一个配音视频，其中语音时长与原始视频完全匹配。",
         "You can use this with any video to create a dubbed version automatically.":
-            "Puedes usar esto con cualquier video para crear una versión doblada automáticamente.",
+            "您可以将此系统用于任何视频，自动创建配音版本。",
         "This is the end of the demonstration. Thank you for watching.":
-            "Este es el final de la demostración. Gracias por ver.",
+            "演示到此结束，感谢您的观看。",
     }
     return [
         {**seg, "text": demo_map.get(seg["text"], f"[{seg['text']}]")}
@@ -244,37 +247,30 @@ def get_wav_duration(path: str) -> float:
         return wf.getnframes() / wf.getframerate()
 
 
-def timestretch_to_duration(input_path: str, output_path: str, target_duration: float):
-    """Stretch/compress audio to match target_duration using ffmpeg atempo."""
+def compress_to_max(input_path: str, output_path: str, max_duration: float):
+    """Compress audio only if it exceeds max_duration. Never stretch."""
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
         pcm_in = f.name
 
-    # Convert to WAV first
     run_ffmpeg("-i", input_path, "-f", "wav", "-ac", "1", "-ar", "24000", pcm_in)
     actual = get_wav_duration(pcm_in)
 
-    if actual <= 0 or target_duration <= 0:
-        # Just copy silence
-        write_silence(output_path, target_duration, 24000)
+    if actual <= 0:
+        write_silence(output_path, 0.1, 24000)
         os.unlink(pcm_in)
         return
 
-    ratio = actual / target_duration  # >1 means need to speed up, <1 slow down
-
-    # atempo supports 0.5..2.0; chain filters for extreme ratios
-    if abs(ratio - 1.0) < 0.01:
-        # No stretch needed
+    if actual <= max_duration or abs(actual - max_duration) < 0.05:
+        # Fits — copy as-is at natural speed
         run_ffmpeg("-i", pcm_in, "-c", "copy", output_path)
     else:
-        # Build atempo filter chain
+        # Overflows — compress to fit (speed up only)
+        ratio = actual / max_duration
         filters = []
         r = ratio
         while r > 2.0:
             filters.append("atempo=2.0")
             r /= 2.0
-        while r < 0.5:
-            filters.append("atempo=0.5")
-            r *= 2.0
         filters.append(f"atempo={r:.6f}")
         af = ",".join(filters)
         run_ffmpeg("-i", pcm_in, "-filter:a", af, "-f", "wav", output_path)
@@ -299,7 +295,9 @@ async def build_dubbed_track(
         for i, seg in enumerate(segments):
             start = seg["start"]
             end = seg["end"]
-            slot_dur = end - start
+            # Max available space: until next segment starts (or end of video)
+            next_start = segments[i + 1]["start"] if i + 1 < len(segments) else video_duration
+            max_dur = next_start - start
             text = seg["text"].strip()
 
             if not text:
@@ -311,9 +309,9 @@ async def build_dubbed_track(
             mp3_path = os.path.join(tmp, f"tts_{i}.mp3")
             await generate_tts(text, voice, mp3_path)
 
-            # Stretch to slot duration
+            # Compress only if TTS overflows available space
             stretched_path = os.path.join(tmp, f"stretched_{i}.wav")
-            timestretch_to_duration(mp3_path, stretched_path, slot_dur)
+            compress_to_max(mp3_path, stretched_path, max_dur)
 
             # Read stretched WAV
             with wave.open(stretched_path, "rb") as wf:
@@ -461,8 +459,8 @@ def parse_srt(srt_path: str) -> list[dict]:
 def main():
     parser = argparse.ArgumentParser(description="Automated dubbing pipeline")
     parser.add_argument("--input", "-i", default=None, help="Input video file")
-    parser.add_argument("--target-lang", "-l", default="Spanish", help="Target language")
-    parser.add_argument("--voice", "-v", default="es-ES-AlvaroNeural",
+    parser.add_argument("--target-lang", "-l", default="Chinese", help="Target language")
+    parser.add_argument("--voice", "-v", default="zh-CN-XiaoxiaoNeural",
                         help="edge-tts voice for target language")
     args = parser.parse_args()
     asyncio.run(main_async(args))

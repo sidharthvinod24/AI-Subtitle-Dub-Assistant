@@ -423,6 +423,17 @@ body,
   animation: fadeUp 0.4s ease;
 }
 
+.dub-section {
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeUp 0.4s ease;
+}
+
 .dl-btn {
   display: flex;
   align-items: center;
