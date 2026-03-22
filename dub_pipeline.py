@@ -1,8 +1,12 @@
 """
-Dubbing pipeline:
+Dubbing pipeline — cloud only:
+  Translation : Groq llama-3.1-8b-instant — batched single API call
+  TTS         : edge-tts (Microsoft cloud, ~400 voices, many languages)
+
+Steps:
   1. Create a test video (English TTS + color bars) if no input given
   2. Transcribe or load segments
-  3. Translate text (Groq if GROQ_API_KEY set, else demo translation)
+  3. Translate text (Groq batched call; demo mode if no API key)
   4. Generate TTS per segment (edge-tts)
   5. Time-stretch each segment to fit original duration (ffmpeg atempo)
   6. Build full-length dubbed audio track
@@ -26,12 +30,14 @@ from pathlib import Path
 
 from imageio_ffmpeg import get_ffmpeg_exe
 from dotenv import load_dotenv
+from srt_utils import parse_srt
 
 load_dotenv()
 
 FFMPEG = get_ffmpeg_exe()
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
+
 
 def run_ffmpeg(*args, check=True):
     cmd = [FFMPEG, "-y"] + list(args)
@@ -43,7 +49,8 @@ def run_ffmpeg(*args, check=True):
 
 def get_duration(path: str) -> float:
     """Return duration in seconds using ffprobe bundled alongside ffmpeg."""
-    ffprobe = FFMPEG.replace("ffmpeg", "ffprobe").replace("ffmpeg-win", "ffprobe-win")
+    ffprobe = FFMPEG.replace("ffmpeg", "ffprobe").replace(
+        "ffmpeg-win", "ffprobe-win")
     if not os.path.exists(ffprobe):
         # Fallback: parse ffmpeg output
         r = subprocess.run(
@@ -168,11 +175,13 @@ def transcribe_audio(wav_path: str) -> list[dict]:
     try:
         from faster_whisper import WhisperModel
     except ImportError:
-        raise ImportError("faster-whisper not installed. Run: pip install faster-whisper")
+        raise ImportError(
+            "faster-whisper not installed. Run: pip install faster-whisper")
 
     print("Loading Whisper model (base)...")
     model = WhisperModel("base", device="cpu", compute_type="int8")
-    raw_segments, info = model.transcribe(wav_path, beam_size=5, word_timestamps=False)
+    raw_segments, info = model.transcribe(
+        wav_path, beam_size=5, word_timestamps=False)
     segments = [
         {"start": s.start, "end": s.end, "text": s.text.strip()}
         for s in raw_segments
@@ -184,35 +193,103 @@ def transcribe_audio(wav_path: str) -> list[dict]:
 # ─── Step 4: Translate ────────────────────────────────────────────────────────
 
 def translate_segments(segments: list[dict], target_language: str) -> list[dict]:
-    """Translate segments. Uses Groq if GROQ_API_KEY is set, else simple demo."""
+    """
+    Translate segments to target_language.
+
+    Cloud path  — batches all segments into a single Groq API call (JSON array in/out).
+                  Falls back to per-segment calls if JSON parsing fails.
+    Demo path   — used when GROQ_API_KEY is not set; returns bracketed placeholders.
+    """
     groq_key = os.getenv("GROQ_API_KEY")
 
     if groq_key:
-        print(f"Translating {len(segments)} segments via Groq...")
+        print(
+            f"Batch translating {len(segments)} segments to {target_language} via Groq (single call)...")
         try:
             from groq import Groq
             client = Groq(api_key=groq_key)
-            translated = []
-            for i, seg in enumerate(segments):
-                response = client.chat.completions.create(
-                    messages=[
-                        {"role": "system", "content": (
-                            f"Translate the following English subtitle text to {target_language}. "
-                            "Output ONLY the translated text, nothing else."
-                        )},
-                        {"role": "user", "content": seg["text"]}
-                    ],
-                    model="llama-3.1-8b-instant"
-                )
-                translated_text = response.choices[0].message.content.strip()
-                translated.append({**seg, "text": translated_text})
-                print(f"  [{i+1}/{len(segments)}] {seg['text'][:40]} -> {translated_text[:40]}")
-            return translated
-        except Exception as e:
-            print(f"Groq translation failed: {e}. Falling back to demo translation.")
 
-    # Demo: wrap text in brackets to show translation happened
-    print(f"No GROQ_API_KEY set. Using demo mode (Chinese placeholders).")
+            texts = [s["text"].strip() for s in segments]
+            numbered = "\n".join(f"{i+1}. {t}" for i, t in enumerate(texts))
+
+            system_prompt = (
+                f"You are a subtitle translator. Translate each line to {target_language}.\n"
+                "STRICT RULES:\n"
+                "- Return ONLY a JSON array of translated strings, same order as input\n"
+                f"- The array must have exactly {len(texts)} items\n"
+                "- No explanations, notes, pinyin, or romanization\n"
+                f"- Output must be entirely in {target_language}\n"
+                "- Preserve tone and brevity of subtitle text"
+            )
+            user_prompt = (
+                f"Translate these {len(texts)} subtitle lines to {target_language}. "
+                f"Return a JSON array with exactly {len(texts)} strings:\n\n{numbered}"
+            )
+
+            response = client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                model="llama-3.1-8b-instant",
+                temperature=0.1,
+            )
+            content = response.choices[0].message.content.strip()
+
+            # Strip markdown fences if present
+            if content.startswith("```"):
+                content = content.split("```")[1]
+                if content.startswith("json"):
+                    content = content[4:]
+                content = content.strip()
+
+            translated_texts = json.loads(content)
+
+            if not isinstance(translated_texts, list) or len(translated_texts) != len(segments):
+                raise ValueError(
+                    f"Expected {len(segments)} items, got "
+                    f"{len(translated_texts) if isinstance(translated_texts, list) else type(translated_texts)}"
+                )
+
+            print("Batch translation successful.")
+            return [{**seg, "text": translated_texts[i]} for i, seg in enumerate(segments)]
+
+        except Exception as e:
+            print(
+                f"Batch translation failed ({e}). Falling back to per-segment calls...")
+            try:
+                from groq import Groq
+                client = Groq(api_key=groq_key)
+                translated = []
+                for i, seg in enumerate(segments):
+                    try:
+                        resp = client.chat.completions.create(
+                            messages=[
+                                {"role": "system", "content": (
+                                    f"Translate the following subtitle text to {target_language}. "
+                                    "Output ONLY the translated text, nothing else."
+                                )},
+                                {"role": "user", "content": seg["text"]},
+                            ],
+                            model="llama-3.1-8b-instant",
+                            temperature=0.1,
+                        )
+                        translated_text = resp.choices[0].message.content.strip(
+                        )
+                    except Exception as seg_e:
+                        print(
+                            f"  Segment {i+1} failed ({seg_e}). Using original.")
+                        translated_text = seg["text"]
+                    translated.append({**seg, "text": translated_text})
+                    print(
+                        f"  [{i+1}/{len(segments)}] {seg['text'][:40]} -> {translated_text[:40]}")
+                return translated
+            except Exception as final_e:
+                print(
+                    f"Groq translation fully failed: {final_e}. Using demo mode.")
+
+    # Demo mode — no API key or complete failure
+    print(f"No GROQ_API_KEY set. Using demo mode (bracketed placeholders).")
     demo_map = {
         "Hello, welcome to this demonstration of the automated dubbing pipeline.":
             "你好，欢迎来到自动配音管道的演示。",
@@ -234,7 +311,7 @@ def translate_segments(segments: list[dict], target_language: str) -> list[dict]
 # ─── Step 5: Generate TTS ─────────────────────────────────────────────────────
 
 async def generate_tts(text: str, voice: str, out_path: str):
-    """Generate TTS audio for text using edge-tts."""
+    """Generate TTS audio for text using edge-tts (cloud)."""
     import edge_tts
     communicate = edge_tts.Communicate(text, voice=voice)
     await communicate.save(out_path)
@@ -252,7 +329,8 @@ def compress_to_max(input_path: str, output_path: str, max_duration: float):
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
         pcm_in = f.name
 
-    run_ffmpeg("-i", input_path, "-f", "wav", "-ac", "1", "-ar", "24000", pcm_in)
+    run_ffmpeg("-i", input_path, "-f", "wav",
+               "-ac", "1", "-ar", "24000", pcm_in)
     actual = get_wav_duration(pcm_in)
 
     if actual <= 0:
@@ -296,14 +374,16 @@ async def build_dubbed_track(
             start = seg["start"]
             end = seg["end"]
             # Max available space: until next segment starts (or end of video)
-            next_start = segments[i + 1]["start"] if i + 1 < len(segments) else video_duration
+            next_start = segments[i + 1]["start"] if i + \
+                1 < len(segments) else video_duration
             max_dur = next_start - start
             text = seg["text"].strip()
 
             if not text:
                 continue
 
-            print(f"  Segment {i+1}/{len(segments)}: [{start:.1f}s-{end:.1f}s] {text[:50]}")
+            print(
+                f"  Segment {i+1}/{len(segments)}: [{start:.1f}s-{end:.1f}s] {text[:50]}")
 
             # Generate TTS
             mp3_path = os.path.join(tmp, f"tts_{i}.mp3")
@@ -347,7 +427,8 @@ async def build_dubbed_track(
 def merge_final(video_path: str, dubbed_audio_path: str, output_path: str = "final.mp4"):
     """Replace original audio with dubbed audio, preserving video duration."""
     video_dur = get_duration(video_path)
-    print(f"Merging video ({video_dur:.2f}s) with dubbed audio -> {output_path}")
+    print(
+        f"Merging video ({video_dur:.2f}s) with dubbed audio -> {output_path}")
     run_ffmpeg(
         "-i", video_path,
         "-i", dubbed_audio_path,
@@ -359,7 +440,8 @@ def merge_final(video_path: str, dubbed_audio_path: str, output_path: str = "fin
         output_path
     )
     out_dur = get_duration(output_path)
-    print(f"Final output: {output_path} | Duration: {out_dur:.2f}s (source: {video_dur:.2f}s)")
+    print(
+        f"Final output: {output_path} | Duration: {out_dur:.2f}s (source: {video_dur:.2f}s)")
     return video_dur, out_dur
 
 
@@ -376,7 +458,6 @@ async def main_async(args):
         print("No input video found. Creating test video...")
         input_video = "test_source.mp4"
         hardcoded_segments, _ = await create_test_video(input_video)
-        # Convert to dict format
         hardcoded_segments = [
             {"start": s, "end": e, "text": t}
             for s, e, t in hardcoded_segments
@@ -394,7 +475,6 @@ async def main_async(args):
             audio_wav = f.name
         extract_audio(input_video, audio_wav)
 
-        # Check for existing SRT
         srt_path = Path(input_video).with_suffix(".srt")
         if srt_path.exists():
             print(f"Loading segments from SRT: {srt_path}")
@@ -407,11 +487,11 @@ async def main_async(args):
     print(f"\nLoaded {len(segments)} segments.")
 
     # Step 4: Translate
-    print(f"\nTranslating to {target_lang}...")
+    print(f"\nTranslating to {target_lang} via Groq...")
     translated_segments = translate_segments(segments, target_lang)
 
     # Step 5-7: Build dubbed audio track
-    print("\nGenerating TTS and building dubbed audio track...")
+    print(f"\nGenerating TTS via edge-tts (voice={voice})...")
     dubbed_audio = "dubbed_audio.wav"
     await build_dubbed_track(translated_segments, video_duration, voice, dubbed_audio)
 
@@ -419,7 +499,6 @@ async def main_async(args):
     print("\nMerging final video...")
     source_dur, final_dur = merge_final(input_video, dubbed_audio, "final.mp4")
 
-    # Cleanup
     if os.path.exists(dubbed_audio):
         os.remove(dubbed_audio)
 
@@ -427,41 +506,19 @@ async def main_async(args):
     print("DONE!")
     print(f"  Source duration : {source_dur:.3f}s")
     print(f"  Final duration  : {final_dur:.3f}s")
-    match = abs(source_dur - final_dur) < 1.0
-    print(f"  Duration match  : {'YES' if match else 'NO'}")
+    print(
+        f"  Duration match  : {'YES' if abs(source_dur - final_dur) < 1.0 else 'NO'}")
     print(f"  Output file     : final.mp4")
     print("="*60)
-
-
-def parse_srt(srt_path: str) -> list[dict]:
-    """Parse an SRT file into segments."""
-    segments = []
-    with open(srt_path, encoding="utf-8") as f:
-        content = f.read()
-    import re
-    pattern = re.compile(
-        r"\d+\n(\d{2}:\d{2}:\d{2},\d{3}) --> (\d{2}:\d{2}:\d{2},\d{3})\n(.*?)(?=\n\n|\Z)",
-        re.DOTALL
-    )
-    def ts(t):
-        h, m, rest = t.split(":")
-        s, ms = rest.split(",")
-        return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
-    for m in pattern.finditer(content):
-        segments.append({
-            "start": ts(m.group(1)),
-            "end": ts(m.group(2)),
-            "text": m.group(3).replace("\n", " ").strip()
-        })
-    return segments
 
 
 def main():
     parser = argparse.ArgumentParser(description="Automated dubbing pipeline")
     parser.add_argument("--input", "-i", default=None, help="Input video file")
-    parser.add_argument("--target-lang", "-l", default="Chinese", help="Target language")
+    parser.add_argument("--target-lang", "-l",
+                        default="Chinese", help="Target language")
     parser.add_argument("--voice", "-v", default="zh-CN-XiaoxiaoNeural",
-                        help="edge-tts voice for target language")
+                        help="edge-tts voice name e.g. zh-CN-XiaoxiaoNeural, ja-JP-NanamiNeural")
     args = parser.parse_args()
     asyncio.run(main_async(args))
 

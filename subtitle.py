@@ -77,6 +77,37 @@ class BaseSubtitleProcessor(ABC):
     # Shared helpers
     # -------------------------------------------------------------------------
 
+    @staticmethod
+    def normalize_language_code(language: str) -> str:
+        """Normalize language names/codes to a canonical 2-letter code."""
+        if not language:
+            return ""
+
+        s = str(language).strip().lower().replace("_", "-")
+
+        # Region codes: en-us -> en, zh-cn -> zh
+        if "-" in s:
+            s = s.split("-", 1)[0]
+
+        if len(s) == 2 and s.isalpha():
+            return s
+
+        mapping = {
+            "english": "en",
+            "spanish": "es",
+            "french": "fr",
+            "german": "de",
+            "japanese": "ja",
+            "chinese": "zh",
+            "korean": "ko",
+            "arabic": "ar",
+            "hindi": "hi",
+            "italian": "it",
+            "portuguese": "pt",
+            "brazilian portuguese": "pt",
+        }
+        return mapping.get(s, s[:2])
+
     def detect_gpu_encoder(self):
         encoders = {
             'h264_nvenc': 'NVIDIA',
@@ -485,10 +516,12 @@ class LocalSubtitleProcessor(BaseSubtitleProcessor):
                           for w in (s.words or [])]
             } for s in raw_segments]
 
-            needs_translation = info.language != self.desired_language
+            source_code = self.normalize_language_code(info.language)
+            desired_code = self.normalize_language_code(self.desired_language)
+            needs_translation = source_code != desired_code
             if not needs_translation:
                 print(
-                    f"Already in desired language ({self.desired_language}). Skipping translation.")
+                    f"Already in desired language ({self.desired_language} -> {desired_code}). Skipping translation.")
 
             translated_texts = self._translate_all_segments(
                 segments, info.language) if needs_translation else {}
@@ -640,12 +673,14 @@ class GroqSubtitleProcessor(BaseSubtitleProcessor):
             print(
                 f"Language: {detected_language} | Duration: {duration:.1f}s | Segments: {len(segments)}")
 
-            needs_translation = detected_language != self.desired_language
+            source_code = self.normalize_language_code(detected_language)
+            desired_code = self.normalize_language_code(self.desired_language)
+            needs_translation = source_code != desired_code
             print(
-                f"Detected language: {detected_language} | Desired language: {self.desired_language}")
+                f"Detected language: {detected_language} ({source_code}) | Desired language: {self.desired_language} ({desired_code})")
             if not needs_translation:
                 print(
-                    f"Already in desired language ({self.desired_language}). Skipping translation.")
+                    f"Already in desired language ({self.desired_language} -> {desired_code}). Skipping translation.")
 
             translated_texts = self._translate_all_segments(
                 segments, detected_language) if needs_translation else {}

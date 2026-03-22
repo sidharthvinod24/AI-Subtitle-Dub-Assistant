@@ -32,8 +32,51 @@ import torch
 from transformers import AutoTokenizer, AutoModel
 from llama_cpp import Llama
 from huggingface_hub import hf_hub_download
+from srt_utils import parse_srt
 load_dotenv()
 sys.stdout.reconfigure(encoding='utf-8')
+
+
+def _align_translated_text(segments: list[dict], translated_segments: list[dict]) -> int:
+    """Align translated text to source segments by timestamp overlap."""
+    if not segments or not translated_segments:
+        return 0
+
+    aligned = 0
+    j = 0
+
+    for seg in segments:
+        s_start = float(seg.get("start", 0.0))
+        s_end = float(seg.get("end", s_start))
+        if s_end < s_start:
+            s_end = s_start
+
+        while j < len(translated_segments) and float(translated_segments[j].get("end", 0.0)) < s_start:
+            j += 1
+
+        best_idx = None
+        best_overlap = 0.0
+        k = j
+        scan_limit = min(len(translated_segments), j + 8)
+        while k < scan_limit:
+            t_start = float(translated_segments[k].get("start", 0.0))
+            t_end = float(translated_segments[k].get("end", t_start))
+            overlap = max(0.0, min(s_end, t_end) - max(s_start, t_start))
+            if overlap > best_overlap:
+                best_overlap = overlap
+                best_idx = k
+            if t_start > s_end:
+                break
+            k += 1
+
+        if best_idx is not None and best_overlap > 0.0:
+            txt = translated_segments[best_idx].get("text", "").strip()
+            if txt:
+                seg["text"] = txt
+                aligned += 1
+                j = best_idx
+
+    return aligned
 
 
 # =============================================================================
@@ -67,10 +110,30 @@ class BaseRAGProcessor(ABC):
     # -------------------------------------------------------------------------
 
     def load_segments(self) -> list[dict]:
-        with open(self.json_path) as f:
+        with open(self.json_path, encoding="utf-8") as f:
             data = json.load(f)
 
         segments = data["segments"]
+
+        # If translation exists, build RAG chunks from translated subtitle text.
+        json_file = Path(self.json_path)
+        translated_srt = json_file.with_name(
+            f"{json_file.stem}_translated.srt")
+        if translated_srt.exists():
+            # Guard against stale translated files from older runs.
+            if translated_srt.stat().st_mtime >= json_file.stat().st_mtime:
+                translated_segments = parse_srt(translated_srt)
+                if translated_segments:
+                    aligned = _align_translated_text(
+                        segments, translated_segments)
+                    print(
+                        f"Using translated SRT for RAG index: {translated_srt.name} ({aligned}/{len(segments)} aligned)"
+                    )
+            else:
+                print(
+                    f"Skipping stale translated SRT for RAG index: {translated_srt.name}"
+                )
+
         step = max(1, self.chunk_size // 2)
         chunks = []
 
