@@ -211,12 +211,18 @@ def evaluate_dubbing(
     if tmp_wav and os.path.exists(tmp_wav):
         os.remove(tmp_wav)
 
-    # ── Translation quality (disabled without human reference) ───────────────
-    report["translation"] = {
-        "skipped": "Disabled without human-verified reference translation"
-    }
-    report["notes"].append(
-        "Dubbing translation quality is disabled in reference-free mode."
-    )
+    # ── LLM translation quality (reference-free) ─────────────────────────────
+    if groq_client is not None and source_segments and translated_segments:
+        from evaluators.sub_evaluator import compute_translation_quality, _align_pairs_by_overlap
+        print("Scoring dub translation quality via LLM...")
+        report["translation"] = compute_translation_quality(
+            source_segments=source_segments,
+            translated_segments=translated_segments,
+            source_language=source_language,
+            target_language=target_language,
+            groq_client=groq_client,
+        )
+    else:
+        report["translation"] = {"skipped": "No Groq client or segments available"}
 
     return report

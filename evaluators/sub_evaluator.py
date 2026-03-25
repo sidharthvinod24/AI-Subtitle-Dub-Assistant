@@ -292,21 +292,16 @@ def evaluate_subtitles(
 
     report = {
         "metadata": None,
-        "notes": [
-            "Reference-free mode: showing transcript metadata only.",
-            "WER and translation quality require human-verified references and are disabled.",
-        ],
-        # Backward-compatible keys (kept for older UI clients)
-        "transcription": {"skipped": "Disabled without reference transcript"},
-        "timing": {"skipped": "Disabled without trusted reference timing"},
-        "translation": {"skipped": "Disabled without human-verified reference translation"},
+        "transcription": None,
+        "timing": None,
+        "translation": None,
         "reference_type": "unavailable",
+        "notes": [],
     }
 
     json_path = f"TRANSCRIPTION/{base_name}.json"
     if not os.path.exists(json_path):
-        report["metadata"] = {
-            "error": f"Transcript JSON not found: {json_path}"}
+        report["metadata"] = {"error": f"Transcript JSON not found: {json_path}"}
         return report
 
     try:
@@ -332,4 +327,46 @@ def evaluate_subtitles(
         "duration_seconds": duration,
         "translation_applied": translation_applied,
     }
+
+    # ── WER + timing (YouTube only — needs CC reference) ──────────────────────
+    if url:
+        src_lang_code = _norm_lang(detected or source_language)
+        ref_path = download_reference_subs(url, src_lang_code)
+        if ref_path:
+            report["reference_type"] = "manual_cc" if "auto" not in ref_path else "auto_generated"
+            reference = parse_srt(ref_path)
+            hypothesis = load_hypothesis_segments(base_name, translated=False)
+            print("Computing WER...")
+            report["transcription"] = compute_wer(reference, hypothesis)
+            print("Computing timing accuracy...")
+            report["timing"] = compute_timing_accuracy(reference, hypothesis)
+        else:
+            report["notes"].append("No YouTube CC found — WER and timing skipped.")
+            report["transcription"] = {"skipped": "No reference CC available"}
+            report["timing"] = {"skipped": "No reference CC available"}
+    else:
+        report["notes"].append("Local file — WER and timing skipped (no URL).")
+        report["transcription"] = {"skipped": "No URL provided"}
+        report["timing"] = {"skipped": "No URL provided"}
+
+    # ── LLM translation quality (reference-free) ──────────────────────────────
+    if translation_applied and groq_client is not None:
+        source_segs = load_hypothesis_segments(base_name, translated=False)
+        translated_segs = load_hypothesis_segments(base_name, translated=True)
+        if source_segs and translated_segs:
+            print("Scoring translation quality via LLM...")
+            report["translation"] = compute_translation_quality(
+                source_segments=source_segs,
+                translated_segments=translated_segs,
+                source_language=detected,
+                target_language=desired,
+                groq_client=groq_client,
+            )
+        else:
+            report["translation"] = {"skipped": "Could not load segments"}
+    elif not translation_applied:
+        report["translation"] = {"skipped": "No translation applied (same language)"}
+    else:
+        report["translation"] = {"skipped": "No Groq client available"}
+
     return report

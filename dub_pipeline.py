@@ -324,8 +324,9 @@ def get_wav_duration(path: str) -> float:
         return wf.getnframes() / wf.getframerate()
 
 
-def compress_to_max(input_path: str, output_path: str, max_duration: float):
-    """Compress audio only if it exceeds max_duration. Never stretch."""
+def compress_to_max(input_path: str, output_path: str, max_duration: float) -> float:
+    """Compress audio only if it exceeds max_duration. Never stretch.
+    Returns the raw TTS duration (before any compression)."""
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
         pcm_in = f.name
 
@@ -336,13 +337,11 @@ def compress_to_max(input_path: str, output_path: str, max_duration: float):
     if actual <= 0:
         write_silence(output_path, 0.1, 24000)
         os.unlink(pcm_in)
-        return
+        return 0.0
 
     if actual <= max_duration or abs(actual - max_duration) < 0.05:
-        # Fits — copy as-is at natural speed
         run_ffmpeg("-i", pcm_in, "-c", "copy", output_path)
     else:
-        # Overflows — compress to fit (speed up only)
         ratio = actual / max_duration
         filters = []
         r = ratio
@@ -354,6 +353,7 @@ def compress_to_max(input_path: str, output_path: str, max_duration: float):
         run_ffmpeg("-i", pcm_in, "-filter:a", af, "-f", "wav", output_path)
 
     os.unlink(pcm_in)
+    return actual
 
 
 # ─── Step 7: Build dubbed audio track ────────────────────────────────────────
@@ -389,9 +389,10 @@ async def build_dubbed_track(
             mp3_path = os.path.join(tmp, f"tts_{i}.mp3")
             await generate_tts(text, voice, mp3_path)
 
-            # Compress only if TTS overflows available space
+            # Compress only if TTS overflows available space; record raw duration
             stretched_path = os.path.join(tmp, f"stretched_{i}.wav")
-            compress_to_max(mp3_path, stretched_path, max_dur)
+            tts_dur = compress_to_max(mp3_path, stretched_path, max_dur)
+            seg["tts_duration"] = round(tts_dur, 3)
 
             # Read stretched WAV
             with wave.open(stretched_path, "rb") as wf:
