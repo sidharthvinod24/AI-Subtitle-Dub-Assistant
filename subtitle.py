@@ -3,7 +3,7 @@ Subtitle generation module — transcription, translation, and subtitle burning.
 
 Two processor options:
   - LocalSubtitleProcessor  : Faster Whisper (transcription) + Qwen3-4B via llama-cpp (translation) — fully offline
-  - GroqSubtitleProcessor   : Groq Whisper API (transcription) + Groq llama-3.1-8b-instant (translation) — cloud
+  - GroqSubtitleProcessor   : Groq Whisper API (transcription) + Groq llama-3.3-70b-versatile (translation) — cloud
 
 Usage:
     processor = LocalSubtitleProcessor(...)   # or GroqSubtitleProcessor(...)
@@ -415,7 +415,7 @@ class LocalSubtitleProcessor(BaseSubtitleProcessor):
                 print("Model not found in cache. Downloading from Hugging Face Hub...")
                 model_path = hf_hub_download(
                     repo_id=model_name,
-                    filename="qwen3-4b-instruct-2507-q4_k_m.gguf"
+                    filename="Qwen3-4B-Instruct-2507-Q4_0.gguf"
                 )
                 print(f"Model downloaded to: {model_path}")
 
@@ -539,7 +539,7 @@ class LocalSubtitleProcessor(BaseSubtitleProcessor):
 
 
 # =============================================================================
-# Groq processor — Groq Whisper API + Groq llama-3.1-8b-instant
+# Groq processor — Groq Whisper API + Groq llama-3.3-70b-versatile
 # =============================================================================
 
 class GroqSubtitleProcessor(BaseSubtitleProcessor):
@@ -569,7 +569,7 @@ class GroqSubtitleProcessor(BaseSubtitleProcessor):
         return self._groq_client
 
     # -------------------------------------------------------------------------
-    # Translate (Groq llama-3.1-8b-instant)
+    # Translate (Groq llama-3.3-70b-versatile)
     # -------------------------------------------------------------------------
 
     def translate_segment(self, source_language: str, text: str, retries: int = 3) -> str:
@@ -598,7 +598,7 @@ class GroqSubtitleProcessor(BaseSubtitleProcessor):
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": text}
                     ],
-                    model="llama-3.1-8b-instant"
+                    model="llama-3.3-70b-versatile"
                 )
                 return response.choices[0].message.content.strip()
             except Exception as e:

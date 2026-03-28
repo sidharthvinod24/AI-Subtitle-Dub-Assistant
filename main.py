@@ -3,11 +3,11 @@ Entry point for the FastAPI backend.
 
 Subtitle processors (subtitle.py):
   - LocalSubtitleProcessor  : Faster Whisper + Qwen3-4B via llama-cpp  — fully offline
-  - GroqSubtitleProcessor   : Groq Whisper API + llama-3.1-8b-instant  — cloud
+  - GroqSubtitleProcessor   : Groq Whisper API + llama-3.3-70b-versatile  — cloud
 
 RAG processors (ragmodel.py):
   - LocalRAGProcessor  : Qwen3-Embedding-0.6B + Qwen3-4B via llama-cpp — fully offline
-  - CloudRAGProcessor  : Gemini Embedding API + Groq llama-3.1-8b-instant — cloud
+  - CloudRAGProcessor  : Gemini Embedding API + Groq llama-3.3-70b-versatile — cloud
 
 Subtitle evaluation (sub_eval.py):
   GET  /evaluate/subtitle — WER + chrF + timing (auto-run after processing)
@@ -616,7 +616,7 @@ def _batch_translate_via_groq(segments: list, target_language: str, groq_client)
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            model="llama-3.1-8b-instant",
+            model="llama-3.3-70b-versatile",
             temperature=0.1,
         )
         content = response.choices[0].message.content.strip()
@@ -653,7 +653,7 @@ def _batch_translate_via_groq(segments: list, target_language: str, groq_client)
                         )},
                         {"role": "user", "content": seg["text"]},
                     ],
-                    model="llama-3.1-8b-instant",
+                    model="llama-3.3-70b-versatile",
                     temperature=0.1,
                 )
                 translated_text = resp.choices[0].message.content.strip()

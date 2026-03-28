@@ -207,7 +207,7 @@ def compute_translation_quality(
     for attempt in range(3):
         try:
             resp = groq_client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model="llama-3.3-70b-versatile",
                 messages=[
                     {"role": "system", "content": system},
                     {"role": "user",   "content": lines},

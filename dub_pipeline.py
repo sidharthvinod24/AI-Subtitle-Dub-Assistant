@@ -1,6 +1,6 @@
 """
 Dubbing pipeline — cloud only:
-  Translation : Groq llama-3.1-8b-instant — batched single API call
+  Translation : Groq llama-3.3-70b-versatile — batched single API call
   TTS         : edge-tts (Microsoft cloud, ~400 voices, many languages)
 
 Steps:
@@ -231,7 +231,7 @@ def translate_segments(segments: list[dict], target_language: str) -> list[dict]
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
-                model="llama-3.1-8b-instant",
+                model="llama-3.3-70b-versatile",
                 temperature=0.1,
             )
             content = response.choices[0].message.content.strip()
@@ -271,7 +271,7 @@ def translate_segments(segments: list[dict], target_language: str) -> list[dict]
                                 )},
                                 {"role": "user", "content": seg["text"]},
                             ],
-                            model="llama-3.1-8b-instant",
+                            model="llama-3.3-70b-versatile",
                             temperature=0.1,
                         )
                         translated_text = resp.choices[0].message.content.strip(

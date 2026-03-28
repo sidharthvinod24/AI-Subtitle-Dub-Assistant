@@ -6,7 +6,7 @@ pip install faiss-cpu
 
 Two processor options:
   - LocalRAGProcessor  : Qwen3-Embedding-0.6B (embeddings) + Qwen3-4B via llama-cpp (LLM) — fully offline
-  - CloudRAGProcessor  : Gemini Embedding API (embeddings) + Groq llama-3.1-8b-instant (LLM) — cloud
+  - CloudRAGProcessor  : Gemini Embedding API (embeddings) + Groq llama-3.3-70b-versatile (LLM) — cloud
 
 Usage:
     processor = LocalRAGProcessor(json_path="TRANSCRIPTION/file.json")
@@ -242,7 +242,7 @@ class LocalRAGProcessor(BaseRAGProcessor):
         top_k: int = 5,
         embed_model_name: str = "Qwen/Qwen3-Embedding-0.6B",
         llm_model_name: str = "unsloth/Qwen3-4B-Instruct-2507-GGUF",
-        llm_filename: str = "qwen3-4b-instruct-2507-q4_k_m.gguf",
+        llm_filename: str = "Qwen3-4B-Instruct-2507-Q4_0.gguf"
     ):
         super().__init__(json_path, chunk_size, top_k)
         self.embed_model_name = embed_model_name
@@ -262,9 +262,9 @@ class LocalRAGProcessor(BaseRAGProcessor):
             print(f"Loading embedding model: {self.embed_model_name}")
             self._tokenizer = AutoTokenizer.from_pretrained(
                 self.embed_model_name)
-            self._device = "cuda" if torch.cuda.is_available() else "cpu"
+            self._device = "cpu"
             self._embed_model = AutoModel.from_pretrained(
-                self.embed_model_name, torch_dtype=torch.float16
+                self.embed_model_name, torch_dtype=torch.float32
             ).to(self._device).eval()
             print(f"Embedding model loaded on {self._device}.")
         return self._embed_model, self._tokenizer
@@ -275,10 +275,10 @@ class LocalRAGProcessor(BaseRAGProcessor):
 
     def _get_llm(self):
         if self._llm is None:
-            cache_base = Path.home() / ".cache" / "huggingface" / "hub"
+            from pathlib import Path as _Path
+            cache_base = _Path.home() / ".cache" / "huggingface" / "hub"
             snapshot_dir = cache_base / \
-                f"models--{self.llm_model_name.replace('/', '--')}" / \
-                "snapshots"
+                f"models--{self.llm_model_name.replace('/', '--')}" / "snapshots"
 
             model_path = None
             if snapshot_dir.exists():
@@ -290,7 +290,7 @@ class LocalRAGProcessor(BaseRAGProcessor):
                         print(f"LLM found in cache: {model_path}")
 
             if not model_path:
-                print("LLM not found in cache. Downloading...")
+                print("Downloading LLM from Hugging Face Hub...")
                 model_path = hf_hub_download(
                     repo_id=self.llm_model_name,
                     filename=self.llm_filename
@@ -326,11 +326,11 @@ class LocalRAGProcessor(BaseRAGProcessor):
             with torch.no_grad():
                 output = model(**encoded)
                 attention_mask = encoded["attention_mask"]
-                token_embeddings = output.last_hidden_state
-                input_mask_expanded = attention_mask.unsqueeze(
-                    -1).expand(token_embeddings.size()).float()
-                embeddings = torch.sum(token_embeddings * input_mask_expanded, 1) / \
-                    torch.clamp(input_mask_expanded.sum(1), min=1e-9)
+                # Qwen3-Embedding uses last-token pooling
+                sequence_lengths = attention_mask.sum(dim=1) - 1
+                embeddings = output.last_hidden_state[
+                    torch.arange(len(batch), device=self._device), sequence_lengths
+                ]
                 embeddings = torch.nn.functional.normalize(
                     embeddings, p=2, dim=1)
 
@@ -438,7 +438,7 @@ class CloudRAGProcessor(BaseRAGProcessor):
         return np.concatenate(all_embeddings, axis=0)
 
     # -------------------------------------------------------------------------
-    # LLM answer (Groq llama-3.1-8b-instant)
+    # LLM answer (Groq llama-3.3-70b-versatile)
     # -------------------------------------------------------------------------
 
     def generate_answer(self, query: str, context: str) -> str:
@@ -455,7 +455,7 @@ class CloudRAGProcessor(BaseRAGProcessor):
         user_prompt = f"Context from video transcript:\n{context}\n\nQuestion: {query}"
 
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="llama-3.3-70b-versatile",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
