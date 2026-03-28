@@ -3,7 +3,7 @@ Subtitle generation module — transcription, translation, and subtitle burning.
 
 Two processor options:
   - LocalSubtitleProcessor  : Faster Whisper (transcription) + Qwen3-4B via llama-cpp (translation) — fully offline
-  - GroqSubtitleProcessor   : Groq Whisper API (transcription) + Groq llama-3.3-70b-versatile (translation) — cloud
+  - GroqSubtitleProcessor   : Groq Whisper API (transcription) + Groq llama-3.1-8b-instant (translation) — cloud
 
 Usage:
     processor = LocalSubtitleProcessor(...)   # or GroqSubtitleProcessor(...)
@@ -76,37 +76,6 @@ class BaseSubtitleProcessor(ABC):
     # -------------------------------------------------------------------------
     # Shared helpers
     # -------------------------------------------------------------------------
-
-    @staticmethod
-    def normalize_language_code(language: str) -> str:
-        """Normalize language names/codes to a canonical 2-letter code."""
-        if not language:
-            return ""
-
-        s = str(language).strip().lower().replace("_", "-")
-
-        # Region codes: en-us -> en, zh-cn -> zh
-        if "-" in s:
-            s = s.split("-", 1)[0]
-
-        if len(s) == 2 and s.isalpha():
-            return s
-
-        mapping = {
-            "english": "en",
-            "spanish": "es",
-            "french": "fr",
-            "german": "de",
-            "japanese": "ja",
-            "chinese": "zh",
-            "korean": "ko",
-            "arabic": "ar",
-            "hindi": "hi",
-            "italian": "it",
-            "portuguese": "pt",
-            "brazilian portuguese": "pt",
-        }
-        return mapping.get(s, s[:2])
 
     def detect_gpu_encoder(self):
         encoders = {
@@ -415,7 +384,7 @@ class LocalSubtitleProcessor(BaseSubtitleProcessor):
                 print("Model not found in cache. Downloading from Hugging Face Hub...")
                 model_path = hf_hub_download(
                     repo_id=model_name,
-                    filename="Qwen3-4B-Instruct-2507-Q4_0.gguf"
+                    filename="Qwen3-4B-Instruct-2507-Q4_0.gguf",
                 )
                 print(f"Model downloaded to: {model_path}")
 
@@ -516,12 +485,10 @@ class LocalSubtitleProcessor(BaseSubtitleProcessor):
                           for w in (s.words or [])]
             } for s in raw_segments]
 
-            source_code = self.normalize_language_code(info.language)
-            desired_code = self.normalize_language_code(self.desired_language)
-            needs_translation = source_code != desired_code
+            needs_translation = info.language != self.desired_language
             if not needs_translation:
                 print(
-                    f"Already in desired language ({self.desired_language} -> {desired_code}). Skipping translation.")
+                    f"Already in desired language ({self.desired_language}). Skipping translation.")
 
             translated_texts = self._translate_all_segments(
                 segments, info.language) if needs_translation else {}
@@ -539,7 +506,7 @@ class LocalSubtitleProcessor(BaseSubtitleProcessor):
 
 
 # =============================================================================
-# Groq processor — Groq Whisper API + Groq llama-3.3-70b-versatile
+# Groq processor — Groq Whisper API + Groq llama-3.1-8b-instant
 # =============================================================================
 
 class GroqSubtitleProcessor(BaseSubtitleProcessor):
@@ -569,7 +536,7 @@ class GroqSubtitleProcessor(BaseSubtitleProcessor):
         return self._groq_client
 
     # -------------------------------------------------------------------------
-    # Translate (Groq llama-3.3-70b-versatile)
+    # Translate (Groq llama-3.1-8b-instant)
     # -------------------------------------------------------------------------
 
     def translate_segment(self, source_language: str, text: str, retries: int = 3) -> str:
@@ -598,7 +565,7 @@ class GroqSubtitleProcessor(BaseSubtitleProcessor):
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": text}
                     ],
-                    model="llama-3.3-70b-versatile"
+                    model="llama-3.1-8b-instant"
                 )
                 return response.choices[0].message.content.strip()
             except Exception as e:
@@ -673,14 +640,12 @@ class GroqSubtitleProcessor(BaseSubtitleProcessor):
             print(
                 f"Language: {detected_language} | Duration: {duration:.1f}s | Segments: {len(segments)}")
 
-            source_code = self.normalize_language_code(detected_language)
-            desired_code = self.normalize_language_code(self.desired_language)
-            needs_translation = source_code != desired_code
+            needs_translation = detected_language != self.desired_language
             print(
-                f"Detected language: {detected_language} ({source_code}) | Desired language: {self.desired_language} ({desired_code})")
+                f"Detected language: {detected_language} | Desired language: {self.desired_language}")
             if not needs_translation:
                 print(
-                    f"Already in desired language ({self.desired_language} -> {desired_code}). Skipping translation.")
+                    f"Already in desired language ({self.desired_language}). Skipping translation.")
 
             translated_texts = self._translate_all_segments(
                 segments, detected_language) if needs_translation else {}

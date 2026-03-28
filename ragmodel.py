@@ -6,7 +6,7 @@ pip install faiss-cpu
 
 Two processor options:
   - LocalRAGProcessor  : Qwen3-Embedding-0.6B (embeddings) + Qwen3-4B via llama-cpp (LLM) — fully offline
-  - CloudRAGProcessor  : Gemini Embedding API (embeddings) + Groq llama-3.3-70b-versatile (LLM) — cloud
+  - CloudRAGProcessor  : Gemini Embedding API (embeddings) + Groq llama-3.1-8b-instant (LLM) — cloud
 
 Usage:
     processor = LocalRAGProcessor(json_path="TRANSCRIPTION/file.json")
@@ -32,51 +32,8 @@ import torch
 from transformers import AutoTokenizer, AutoModel
 from llama_cpp import Llama
 from huggingface_hub import hf_hub_download
-from srt_utils import parse_srt
 load_dotenv()
 sys.stdout.reconfigure(encoding='utf-8')
-
-
-def _align_translated_text(segments: list[dict], translated_segments: list[dict]) -> int:
-    """Align translated text to source segments by timestamp overlap."""
-    if not segments or not translated_segments:
-        return 0
-
-    aligned = 0
-    j = 0
-
-    for seg in segments:
-        s_start = float(seg.get("start", 0.0))
-        s_end = float(seg.get("end", s_start))
-        if s_end < s_start:
-            s_end = s_start
-
-        while j < len(translated_segments) and float(translated_segments[j].get("end", 0.0)) < s_start:
-            j += 1
-
-        best_idx = None
-        best_overlap = 0.0
-        k = j
-        scan_limit = min(len(translated_segments), j + 8)
-        while k < scan_limit:
-            t_start = float(translated_segments[k].get("start", 0.0))
-            t_end = float(translated_segments[k].get("end", t_start))
-            overlap = max(0.0, min(s_end, t_end) - max(s_start, t_start))
-            if overlap > best_overlap:
-                best_overlap = overlap
-                best_idx = k
-            if t_start > s_end:
-                break
-            k += 1
-
-        if best_idx is not None and best_overlap > 0.0:
-            txt = translated_segments[best_idx].get("text", "").strip()
-            if txt:
-                seg["text"] = txt
-                aligned += 1
-                j = best_idx
-
-    return aligned
 
 
 # =============================================================================
@@ -114,26 +71,6 @@ class BaseRAGProcessor(ABC):
             data = json.load(f)
 
         segments = data["segments"]
-
-        # If translation exists, build RAG chunks from translated subtitle text.
-        json_file = Path(self.json_path)
-        translated_srt = json_file.with_name(
-            f"{json_file.stem}_translated.srt")
-        if translated_srt.exists():
-            # Guard against stale translated files from older runs.
-            if translated_srt.stat().st_mtime >= json_file.stat().st_mtime:
-                translated_segments = parse_srt(translated_srt)
-                if translated_segments:
-                    aligned = _align_translated_text(
-                        segments, translated_segments)
-                    print(
-                        f"Using translated SRT for RAG index: {translated_srt.name} ({aligned}/{len(segments)} aligned)"
-                    )
-            else:
-                print(
-                    f"Skipping stale translated SRT for RAG index: {translated_srt.name}"
-                )
-
         step = max(1, self.chunk_size // 2)
         chunks = []
 
@@ -242,7 +179,7 @@ class LocalRAGProcessor(BaseRAGProcessor):
         top_k: int = 5,
         embed_model_name: str = "Qwen/Qwen3-Embedding-0.6B",
         llm_model_name: str = "unsloth/Qwen3-4B-Instruct-2507-GGUF",
-        llm_filename: str = "Qwen3-4B-Instruct-2507-Q4_0.gguf"
+        llm_filename: str = "Qwen3-4B-Instruct-2507-Q4_0.gguf",
     ):
         super().__init__(json_path, chunk_size, top_k)
         self.embed_model_name = embed_model_name
@@ -262,9 +199,9 @@ class LocalRAGProcessor(BaseRAGProcessor):
             print(f"Loading embedding model: {self.embed_model_name}")
             self._tokenizer = AutoTokenizer.from_pretrained(
                 self.embed_model_name)
-            self._device = "cpu"
+            self._device = "cuda" if torch.cuda.is_available() else "cpu"
             self._embed_model = AutoModel.from_pretrained(
-                self.embed_model_name, torch_dtype=torch.float32
+                self.embed_model_name, torch_dtype=torch.float16
             ).to(self._device).eval()
             print(f"Embedding model loaded on {self._device}.")
         return self._embed_model, self._tokenizer
@@ -275,28 +212,12 @@ class LocalRAGProcessor(BaseRAGProcessor):
 
     def _get_llm(self):
         if self._llm is None:
-            from pathlib import Path as _Path
-            cache_base = _Path.home() / ".cache" / "huggingface" / "hub"
-            snapshot_dir = cache_base / \
-                f"models--{self.llm_model_name.replace('/', '--')}" / "snapshots"
-
-            model_path = None
-            if snapshot_dir.exists():
-                snapshots = list(snapshot_dir.iterdir())
-                if snapshots:
-                    gguf_files = list(snapshots[0].glob("*.gguf"))
-                    if gguf_files:
-                        model_path = str(gguf_files[0])
-                        print(f"LLM found in cache: {model_path}")
-
-            if not model_path:
-                print("Downloading LLM from Hugging Face Hub...")
-                model_path = hf_hub_download(
-                    repo_id=self.llm_model_name,
-                    filename=self.llm_filename
-                )
-                print(f"LLM downloaded to: {model_path}")
-
+            from llama_cpp import Llama
+            from huggingface_hub import hf_hub_download
+            model_path = hf_hub_download(
+                repo_id=self.llm_model_name,
+                filename=self.llm_filename
+            )
             self._llm = Llama(
                 model_path=model_path,
                 n_gpu_layers=-1,
@@ -326,11 +247,11 @@ class LocalRAGProcessor(BaseRAGProcessor):
             with torch.no_grad():
                 output = model(**encoded)
                 attention_mask = encoded["attention_mask"]
-                # Qwen3-Embedding uses last-token pooling
-                sequence_lengths = attention_mask.sum(dim=1) - 1
-                embeddings = output.last_hidden_state[
-                    torch.arange(len(batch), device=self._device), sequence_lengths
-                ]
+                token_embeddings = output.last_hidden_state
+                input_mask_expanded = attention_mask.unsqueeze(
+                    -1).expand(token_embeddings.size()).float()
+                embeddings = torch.sum(token_embeddings * input_mask_expanded, 1) / \
+                    torch.clamp(input_mask_expanded.sum(1), min=1e-9)
                 embeddings = torch.nn.functional.normalize(
                     embeddings, p=2, dim=1)
 
@@ -438,7 +359,7 @@ class CloudRAGProcessor(BaseRAGProcessor):
         return np.concatenate(all_embeddings, axis=0)
 
     # -------------------------------------------------------------------------
-    # LLM answer (Groq llama-3.3-70b-versatile)
+    # LLM answer (Groq llama-3.1-8b-instant)
     # -------------------------------------------------------------------------
 
     def generate_answer(self, query: str, context: str) -> str:
@@ -455,7 +376,7 @@ class CloudRAGProcessor(BaseRAGProcessor):
         user_prompt = f"Context from video transcript:\n{context}\n\nQuestion: {query}"
 
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="llama-3.1-8b-instant",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
